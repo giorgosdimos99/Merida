@@ -1,0 +1,34 @@
+// Service worker: η εφαρμογή ανοίγει και χωρίς ίντερνετ. Η VERSION αλλάζει σε κάθε δημοσίευση.
+const VERSION = '__VERSION__';
+const CACHE = 'merida-' + VERSION;
+const CORE = [
+  './', 'index.html', 'style.css', 'manifest.json',
+  'js/app.js', 'js/util.js', 'js/store.js', 'js/foods.js', 'js/ui.js', 'js/sheets.js', 'js/views.js', 'js/scanner.js',
+  'data/generic.json', 'data/products.json',
+  'vendor/zxing-reader.js', 'vendor/zxing_reader.wasm',
+  'icons/icon.svg', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png',
+];
+self.addEventListener('install', (e) => {
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE.map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
+});
+self.addEventListener('activate', (e) => {
+  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('merida-') && k !== CACHE && k !== 'merida-fonts').map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+});
+self.addEventListener('fetch', (e) => {
+  const u = new URL(e.request.url);
+  if (e.request.method !== 'GET') return;
+  // Γραμματοσειρές Google: κρατιούνται για offline
+  if (u.hostname === 'fonts.googleapis.com' || u.hostname === 'fonts.gstatic.com') {
+    e.respondWith(caches.open('merida-fonts').then(async (c) => {
+      const hit = await c.match(e.request);
+      if (hit) return hit;
+      const r = await fetch(e.request); c.put(e.request, r.clone()); return r;
+    }).catch(() => fetch(e.request)));
+    return;
+  }
+  if (u.origin !== location.origin) return; // Open Food Facts: πάντα από το δίκτυο
+  e.respondWith(caches.match(e.request, { ignoreSearch: true }).then((hit) => hit || fetch(e.request).then((r) => {
+    if (r.ok && u.pathname.startsWith(new URL('./', location).pathname)) { const cp = r.clone(); caches.open(CACHE).then((c) => c.put(e.request, cp)); }
+    return r;
+  }).catch(() => (e.request.mode === 'navigate' ? caches.match('index.html') : Response.error()))));
+});

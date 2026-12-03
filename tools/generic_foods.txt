@@ -1,0 +1,452 @@
+# κατηγορία | όνομα | αγγλικά/συνώνυμα | πηγή (u:USDA όροι ή m:kcal,P,C,F,ίνες) | μερίδες (όνομα=γραμμάρια; ...) | ml αν είναι υγρό
+## veg
+veg|Ντομάτα|tomato domata|u:tomatoes, red, ripe, raw, year round average|1 μέτρια=120;1 μεγάλη=180
+veg|Ντοματίνια|cherry tomatoes|u:tomatoes, red, ripe, raw, year round average|1 τεμ.=17;10 τεμ.=170
+veg|Αγγούρι|cucumber agouri|u:cucumber, with peel, raw|1 μέτριο=300;μισό=150
+veg|Πιπεριά πράσινη|green pepper|u:peppers, sweet, green, raw|1 μέτρια=120
+veg|Πιπεριά κόκκινη (Φλωρίνης)|red pepper|u:peppers, sweet, red, raw|1 μέτρια=120
+veg|Πιπεριά κίτρινη|yellow pepper|u:peppers, sweet, yellow, raw|1 μέτρια=120
+veg|Κρεμμύδι ξερό|onion|u:onions, raw|1 μέτριο=110;1 μικρό=70
+veg|Κρεμμυδάκι φρέσκο|spring onion scallion|u:onions, spring or scallions (includes tops and bulb), raw|1 τεμ.=15
+veg|Σκόρδο|garlic|u:garlic, raw|1 σκελίδα=3
+veg|Μαρούλι|lettuce romaine|u:lettuce, cos or romaine, raw|1 μπολ=50;1 φύλλο=10
+veg|Μαρούλι iceberg|iceberg lettuce|u:lettuce, iceberg (includes crisphead types), raw|1 μπολ=50
+veg|Λάχανο|cabbage|u:cabbage, raw|1 μπολ=70
+veg|Λάχανο κόκκινο|red cabbage|u:cabbage, red, raw|1 μπολ=70
+veg|Καρότο|carrot|u:carrots, raw|1 μέτριο=70
+veg|Πατάτα (ωμή)|potato|u:potatoes, flesh and skin, raw|1 μέτρια=170;1 μεγάλη=250
+veg|Πατάτα βραστή|boiled potato|u:potatoes, boiled, cooked without skin, flesh, without salt|1 μέτρια=150
+veg|Πατάτα φούρνου (χωρίς λάδι)|baked potato|u:potatoes, baked, flesh and skin, without salt|1 μέτρια=150
+veg|Πατάτες τηγανητές|french fries|u:fast foods, potato, french fried in vegetable oil|1 μερίδα=150;1 μικρή μερίδα=80
+veg|Γλυκοπατάτα|sweet potato|u:sweet potato, raw, unprepared|1 μέτρια=130
+veg|Μελιτζάνα|eggplant aubergine|u:eggplant, raw|1 μέτρια=300
+veg|Κολοκυθάκι|zucchini courgette|u:squash, summer, zucchini, includes skin, raw|1 μέτριο=200
+veg|Κολοκύθα|pumpkin|u:pumpkin, raw|1 μπολ=120
+veg|Μπρόκολο|broccoli|u:broccoli, raw|1 μπολ=90
+veg|Κουνουπίδι|cauliflower|u:cauliflower, raw|1 μπολ=100
+veg|Σπανάκι|spinach|u:spinach, raw|1 μπολ=30
+veg|Σπανάκι βραστό|cooked spinach|u:spinach, cooked, boiled, drained, without salt|1 μερίδα=150
+veg|Χόρτα βραστά (ραδίκια)|greens dandelion horta|u:dandelion greens, cooked, boiled, drained, without salt|1 μερίδα=200
+veg|Βλίτα βραστά|amaranth greens vlita|u:amaranth leaves, cooked, boiled, drained, without salt|1 μερίδα=200
+veg|Ρόκα|arugula rocket|u:arugula, raw|1 μπολ=20
+veg|Σέλινο|celery|u:celery, raw|1 κοτσάνι=40
+veg|Μαϊντανός|parsley|u:parsley, fresh|1 κ.σ.=4
+veg|Άνηθος|dill|u:dill weed, fresh|1 κ.σ.=3
+veg|Δυόσμος|mint|u:spearmint, fresh|1 κ.σ.=3
+veg|Βασιλικός|basil|u:basil, fresh|1 κ.σ.=3
+veg|Φασολάκια|green beans|u:beans, snap, green, raw|1 μερίδα=200
+veg|Αρακάς|green peas|u:peas, green, raw|1 μερίδα=150
+veg|Αρακάς κατεψυγμένος|frozen peas|u:peas, green, frozen, unprepared|1 μερίδα=150
+veg|Μπάμιες|okra|u:okra, raw|1 μερίδα=200
+veg|Αγκινάρα|artichoke|u:artichokes, (globe or french), raw|1 μέτρια=120
+veg|Σπαράγγια|asparagus|u:asparagus, raw|1 μάτσο=200
+veg|Μανιτάρια|mushrooms champignon|u:mushrooms, white, raw|1 μπολ=70
+veg|Μανιτάρια πλευρώτους|oyster mushrooms|u:mushrooms, oyster, raw|1 μπολ=80
+veg|Πράσο|leek|u:leeks, (bulb and lower leaf-portion), raw|1 τεμ.=90
+veg|Παντζάρι|beetroot|u:beets, raw|1 μέτριο=80
+veg|Παντζάρι βραστό|boiled beetroot|u:beets, cooked, boiled, drained|1 μέτριο=80
+veg|Ραπανάκια|radish|u:radishes, raw|1 τεμ.=5
+veg|Καλαμπόκι|sweet corn|u:corn, sweet, yellow, raw|1 κ.σ.=15;1 κουλούρι (σπυριά)=90
+veg|Καλαμπόκι κονσέρβα|canned corn|u:corn, sweet, yellow, canned, whole kernel, drained solids|1 κ.σ.=15;1 κονσέρβα=140
+veg|Λαχανάκια Βρυξελλών|brussels sprouts|u:brussels sprouts, raw|1 μερίδα=100
+veg|Αβοκάντο|avocado|u:avocados, raw, all commercial varieties|1 τεμ. (καθαρό)=150;μισό=75
+veg|Ελιές Καλαμών|kalamata olives|m:239,1.6,1.7,25,3.2|1 ελιά=4;5 ελιές=20
+veg|Ελιές πράσινες|green olives|u:olives, pickled, canned or bottled, green|1 ελιά=4;5 ελιές=20
+veg|Ελιές μαύρες (κονσέρβα)|black olives|u:olives, ripe, canned (small-extra large)|1 ελιά=4;5 ελιές=20
+veg|Αγγουράκια τουρσί|pickles gherkins|u:pickles, cucumber, dill or kosher dill|1 τεμ.=35
+veg|Κάπαρη|capers|u:capers, canned|1 κ.σ.=9
+veg|Ντομάτα κονσέρβα (ψιλοκομμένη)|canned tomatoes|u:tomatoes, red, ripe, canned, packed in tomato juice|1 κονσέρβα=400
+veg|Πελτές ντομάτας|tomato paste|u:tomato products, canned, paste, without salt added|1 κ.σ.=16
+veg|Πασάτα / χυμός ντομάτας|passata tomato puree|u:tomato products, canned, puree, without salt added|1 κ.σ.=15;1 φλιτζάνι=250
+veg|Τζίντζερ|ginger|u:ginger root, raw|1 κ.γ.=2
+veg|Πιπεριά καυτερή|chili pepper|u:peppers, hot chili, red, raw|1 τεμ.=10
+veg|Γλιστρίδα|purslane|u:purslane, raw|1 μπολ=40
+veg|Μάραθο (φινόκιο)|fennel|u:fennel, bulb, raw|1 τεμ.=230
+veg|Λαχανικά κατεψυγμένα (μείγμα)|frozen mixed vegetables|u:vegetables, mixed, frozen, unprepared|1 μερίδα=150
+## fruit
+fruit|Μήλο|apple milo|u:Apples, raw, with skin (Includes foods for USDA's Food Distribution Program)|1 μέτριο=180;1 μικρό=130
+fruit|Αχλάδι|pear|u:pears, raw|1 μέτριο=180
+fruit|Μπανάνα|banana|u:bananas, raw|1 μέτρια (καθαρή)=118;1 μεγάλη=136
+fruit|Πορτοκάλι|orange|u:oranges, raw, all commercial varieties|1 μέτριο (καθαρό)=140
+fruit|Μανταρίνι|mandarin tangerine|u:tangerines, (mandarin oranges), raw|1 μέτριο=75
+fruit|Λεμόνι|lemon|u:lemons, raw, without peel|1 τεμ.=60
+fruit|Χυμός λεμονιού|lemon juice|u:lemon juice, raw|1 κ.σ.=15|ml
+fruit|Γκρέιπφρουτ|grapefruit|u:grapefruit, raw, pink and red, all areas|μισό=120
+fruit|Λάιμ|lime|u:limes, raw|1 τεμ.=67
+fruit|Σταφύλια|grapes|u:grapes, red or green (european type, such as thompson seedless), raw|1 μπολάκι=150;10 ρόγες=50
+fruit|Καρπούζι|watermelon|u:watermelon, raw|1 φέτα=300
+fruit|Πεπόνι|melon cantaloupe|u:melons, cantaloupe, raw|1 φέτα=200
+fruit|Ροδάκινο|peach|u:peaches, yellow, raw|1 μέτριο=150
+fruit|Νεκταρίνι|nectarine|u:nectarines, raw|1 μέτριο=140
+fruit|Βερίκοκο|apricot|u:apricots, raw|1 τεμ.=35
+fruit|Δαμάσκηνο|plum|u:plums, raw|1 τεμ.=65
+fruit|Κεράσια|cherries|u:cherries, sweet, raw|10 τεμ.=80;1 μπολάκι=150
+fruit|Βύσσινα|sour cherries|u:cherries, sour, red, raw|1 μπολάκι=150
+fruit|Φράουλες|strawberries|u:strawberries, raw|1 μπολ=150;1 τεμ.=12
+fruit|Ακτινίδιο|kiwi|u:kiwifruit, green, raw|1 τεμ.=75
+fruit|Σύκο|fig|u:figs, raw|1 τεμ.=50
+fruit|Σύκα ξερά|dried figs|u:figs, dried, uncooked|1 τεμ.=20
+fruit|Ρόδι|pomegranate|u:pomegranates, raw|μισό (σπόροι)=90
+fruit|Ανανάς|pineapple|u:pineapple, raw, all varieties|1 φέτα=85
+fruit|Μάνγκο|mango|u:mangos, raw|1 τεμ. (καθαρό)=200
+fruit|Λωτός|persimmon|u:persimmons, japanese, raw|1 τεμ.=170
+fruit|Κυδώνι|quince|u:quinces, raw|1 τεμ.=90
+fruit|Βατόμουρα|blackberries|u:blackberries, raw|1 μπολάκι=125
+fruit|Μύρτιλα|blueberries|u:blueberries, raw|1 μπολάκι=125
+fruit|Σμέουρα|raspberries|u:raspberries, raw|1 μπολάκι=125
+fruit|Καρύδα (φρέσκια)|coconut|u:nuts, coconut meat, raw|1 κομμάτι=45
+fruit|Σταφίδες|raisins|u:raisins, dark, seedless|1 κ.σ.=10;1 χούφτα=30
+fruit|Χουρμάδες|dates medjool|u:dates, medjool|1 τεμ.=24
+fruit|Δαμάσκηνα ξερά|prunes|u:plums, dried (prunes), uncooked|1 τεμ.=9
+fruit|Βερίκοκα ξερά|dried apricots|u:apricots, dried, sulfured, uncooked|1 τεμ.=8
+fruit|Κράνμπερι αποξηραμένα|dried cranberries|u:cranberries, dried, sweetened|1 κ.σ.=10
+fruit|Μούσμουλα|loquats|u:loquats, raw|1 τεμ.=15
+fruit|Φραγκόσυκο|prickly pear|u:prickly pears, raw|1 τεμ.=100
+fruit|Παπάγια|papaya|u:papayas, raw|1 φέτα=150
+## leg
+leg|Φακές (ξερές)|lentils fakes|u:lentils, raw|1 μερίδα=80
+leg|Φακές βρασμένες|cooked lentils|u:lentils, mature seeds, cooked, boiled, without salt|1 μερίδα=200
+leg|Φασόλια (ξερά)|white beans fasolia|u:beans, white, mature seeds, raw|1 μερίδα=80
+leg|Φασόλια βρασμένα|cooked white beans|u:beans, white, mature seeds, cooked, boiled, without salt|1 μερίδα=200
+leg|Γίγαντες (ξεροί)|giant beans gigantes|u:lima beans, large, mature seeds, raw|1 μερίδα=80
+leg|Γίγαντες βρασμένοι|cooked giant beans|u:lima beans, large, mature seeds, cooked, boiled, without salt|1 μερίδα=200
+leg|Ρεβίθια (ξερά)|chickpeas revithia|u:chickpeas (garbanzo beans, bengal gram), mature seeds, raw|1 μερίδα=80
+leg|Ρεβίθια βρασμένα|cooked chickpeas|u:chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt|1 μερίδα=200
+leg|Φάβα (ξερή)|split peas fava|u:peas, split, mature seeds, raw|1 μερίδα=80
+leg|Φάβα βρασμένη|cooked fava|u:peas, split, mature seeds, cooked, boiled, without salt|1 μερίδα=200
+leg|Μαυρομάτικα (ξερά)|black-eyed peas|u:cowpeas, common (blackeyes, crowder, southern), mature seeds, raw|1 μερίδα=80
+leg|Μαυρομάτικα βρασμένα|cooked black-eyed peas|u:cowpeas, common (blackeyes, crowder, southern), mature seeds, cooked, boiled, without salt|1 μερίδα=200
+leg|Φασόλια κόκκινα (κονσέρβα)|kidney beans|u:beans, kidney, red, mature seeds, canned, drained solids|1 κονσέρβα=240
+leg|Φασόλια μαύρα (ξερά)|black beans|u:beans, black, mature seeds, raw|1 μερίδα=80
+leg|Κουκιά (ξερά)|fava broad beans|u:broadbeans (fava beans), mature seeds, raw|1 μερίδα=80
+leg|Σόγια (σπόροι)|soybeans|u:soybeans, mature seeds, raw|1 μερίδα=80
+leg|Edamame|edamame|u:edamame, frozen, prepared|1 μπολ=150
+leg|Τόφου|tofu|u:tofu, raw, firm, prepared with calcium sulfate|1 μερίδα=120
+## grain
+grain|Ρύζι λευκό (άβραστο)|white rice ryzi|u:rice, white, long-grain, regular, raw, enriched|1 μερίδα=80;1 κ.σ.=15
+grain|Ρύζι λευκό βρασμένο|cooked rice|u:rice, white, long-grain, regular, enriched, cooked|1 μερίδα=200
+grain|Ρύζι γλασέ / Καρολίνα (άβραστο)|medium grain rice|u:rice, white, medium-grain, raw, enriched|1 μερίδα=80
+grain|Ρύζι καστανό (άβραστο)|brown rice|u:rice, brown, long-grain, raw|1 μερίδα=80
+grain|Ρύζι καστανό βρασμένο|cooked brown rice|u:rice, brown, long-grain, cooked|1 μερίδα=200
+grain|Ζυμαρικά / μακαρόνια (άβραστα)|pasta spaghetti makaronia penne|u:pasta, dry, enriched|1 μερίδα=100;1 πακέτο=500
+grain|Ζυμαρικά βρασμένα|cooked pasta|u:pasta, cooked, enriched, without added salt|1 μερίδα=250
+grain|Ζυμαρικά ολικής (άβραστα)|whole wheat pasta|u:pasta, whole-wheat, dry|1 μερίδα=100
+grain|Ζυμαρικά ολικής βρασμένα|cooked whole wheat pasta|u:pasta, whole-wheat, cooked|1 μερίδα=250
+grain|Κριθαράκι (άβραστο)|orzo kritharaki|u:pasta, dry, enriched|1 μερίδα=80
+grain|Χυλοπίτες (άβραστες)|egg noodles hilopites|u:noodles, egg, dry, enriched|1 μερίδα=80
+grain|Τραχανάς (ξερός)|trahanas|m:355,12,70,3,4|1 μερίδα=50
+grain|Πλιγούρι (ξερό)|bulgur pligouri|u:bulgur, dry|1 μερίδα=70
+grain|Κους κους (ξερό)|couscous|u:couscous, dry|1 μερίδα=70
+grain|Κινόα (ξερή)|quinoa|u:quinoa, uncooked|1 μερίδα=70
+grain|Κινόα μαγειρεμένη|cooked quinoa|u:quinoa, cooked|1 μερίδα=180
+grain|Βρώμη (νιφάδες)|oats oatmeal vromi|u:cereals, oats, regular and quick, not fortified, dry|1 κ.σ.=10;1 μερίδα=40
+grain|Κορν φλέικς|corn flakes|u:Cereals ready-to-eat, RALSTON Corn Flakes|1 μπολ=30
+grain|Μούσλι|muesli|m:365,10,62,6.5,8|1 μπολ=50
+grain|Γκρανόλα|granola|u:cereals ready-to-eat, granola, homemade|1 μπολ=50
+grain|Αλεύρι για όλες τις χρήσεις|flour aleuri|u:wheat flour, white, all-purpose, enriched, bleached|1 κ.σ.=8;1 φλιτζάνι=125
+grain|Αλεύρι ολικής άλεσης|whole wheat flour|u:wheat flour, whole-grain|1 κ.σ.=8
+grain|Καλαμποκάλευρο|cornmeal|u:cornmeal, whole-grain, yellow|1 κ.σ.=8
+grain|Σιμιγδάλι|semolina|u:semolina, enriched|1 κ.σ.=10
+grain|Κορν φλάουρ (άμυλο)|cornstarch|u:cornstarch|1 κ.σ.=8
+grain|Φρυγανιά τριμμένη|breadcrumbs|u:bread, crumbs, dry, grated, plain|1 κ.σ.=7
+grain|Ποπ κορν (χωρίς λάδι)|popcorn|u:snacks, popcorn, air-popped|1 μπολ=25
+grain|Κριθάρι|barley|u:barley, pearled, raw|1 μερίδα=70
+grain|Φαγόπυρο|buckwheat|u:buckwheat|1 μερίδα=70
+## bread
+bread|Ψωμί λευκό|white bread psomi|u:bread, white, commercially prepared (includes soft bread crumbs)|1 φέτα=30;1 φέτα χοντρή=50
+bread|Ψωμί χωριάτικο / μπαγκέτα|village bread baguette|u:bread, french or vienna (includes sourdough)|1 φέτα=40
+bread|Ψωμί ολικής άλεσης|whole wheat bread|u:bread, whole-wheat, commercially prepared|1 φέτα=30
+bread|Ψωμί σίκαλης|rye bread|u:bread, rye|1 φέτα=32
+bread|Ψωμί πολύσπορο|multigrain bread|u:bread, multi-grain (includes whole-grain)|1 φέτα=30
+bread|Ψωμί τοστ|toast bread|u:bread, white, commercially prepared (includes soft bread crumbs)|1 φέτα=25
+bread|Ψωμάκι χάμπουργκερ|burger bun|u:rolls, hamburger or hotdog, plain|1 τεμ.=50
+bread|Πίτα για σουβλάκι|souvlaki pita|m:290,8,50,6,2|1 πίτα=90
+bread|Αραβική πίτα|pita bread|u:bread, pita, white, enriched|1 τεμ.=60
+bread|Τορτίγια|tortilla wrap|u:tortillas, ready-to-bake or -fry, flour, refrigerated|1 τεμ.=45
+bread|Φρυγανιές σίτου|rusks frygania|m:410,12,74,6.5,4|1 τεμ.=9
+bread|Φρυγανιές ολικής|whole wheat rusks|m:390,13,65,6.5,10|1 τεμ.=9
+bread|Παξιμάδι κριθαρένιο|barley rusk paximadi dakos|m:345,11,64,3,12|1 τεμ.=40
+bread|Κουλούρι Θεσσαλονίκης|koulouri sesame bread ring|m:330,11,56,7,3|1 τεμ.=90
+bread|Κρουασάν βουτύρου|croissant|u:croissants, butter|1 τεμ.=60
+bread|Τυρόπιτα|cheese pie tiropita|m:345,9,27,22,1|1 τεμ.=150
+bread|Σπανακόπιτα|spinach pie spanakopita|m:270,8,25,15,2|1 τεμ.=150
+bread|Μπουγάτσα με κρέμα|bougatsa cream|m:260,5.5,31,13,1|1 μερίδα=200
+bread|Μπουγάτσα με τυρί|bougatsa cheese|m:330,10,26,21,1|1 μερίδα=200
+bread|Τσουρέκι|tsoureki brioche|m:350,8,55,11,2|1 φέτα=50
+bread|Κριτσίνια|breadsticks|u:Bread, sticks, plain|1 τεμ.=6
+bread|Κράκερ|crackers|u:crackers, standard snack-type, regular|1 τεμ.=3
+bread|Σφολιάτα|puff pastry|u:puff pastry, frozen, ready-to-bake|1 φύλλο=150
+bread|Φύλλο κρούστας|phyllo dough|u:phyllo dough|1 φύλλο=25
+bread|Ντόνατ γλασέ|donut|u:doughnuts, yeast-leavened, glazed, enriched (includes honey buns)|1 τεμ.=60
+## meat
+meat|Στήθος κοτόπουλο (ωμό)|chicken breast kotopoulo|u:chicken, broiler or fryers, breast, skinless, boneless, meat only, raw|1 φιλέτο=170
+meat|Στήθος κοτόπουλο ψητό|grilled chicken breast|u:chicken, broilers or fryers, breast, meat only, cooked, roasted|1 φιλέτο=130
+meat|Μπούτι κοτόπουλο χωρίς πέτσα (ωμό)|chicken thigh skinless|u:chicken, broilers or fryers, thigh, meat only, raw|1 μπούτι (καθαρό)=110
+meat|Μπούτι κοτόπουλο με πέτσα (ωμό)|chicken thigh skin|u:chicken, broilers or fryers, thigh, meat and skin, raw|1 μπούτι (καθαρό)=130
+meat|Μπούτι κοτόπουλο ψητό (χωρίς πέτσα)|roasted chicken thigh|u:chicken, broilers or fryers, thigh, meat only, cooked, roasted|1 μπούτι (καθαρό)=90
+meat|Κοτόπουλο ψητό με πέτσα|roast chicken|u:chicken, broilers or fryers, meat and skin, cooked, roasted|1 μερίδα=200
+meat|Φτερούγες κοτόπουλο (ωμές)|chicken wings|u:chicken, broilers or fryers, wing, meat and skin, raw|1 φτερούγα (καθαρή)=35
+meat|Κιμάς κοτόπουλου|ground chicken|u:chicken, ground, raw|1 μερίδα=150
+meat|Συκωτάκια κοτόπουλου|chicken liver|u:chicken, liver, all classes, raw|1 μερίδα=100
+meat|Γαλοπούλα στήθος (ωμό)|turkey breast|u:turkey, breast, meat only, raw|1 μερίδα=150
+meat|Κιμάς μοσχαρίσιος 5%|lean ground beef 95|u:beef, ground, 95% lean meat / 5% fat, raw|1 μερίδα=150
+meat|Κιμάς μοσχαρίσιος 10%|ground beef 90|u:beef, ground, 90% lean meat / 10% fat, raw|1 μερίδα=150
+meat|Κιμάς μοσχαρίσιος 15%|ground beef 85 kimas|u:beef, ground, 85% lean meat / 15% fat, raw|1 μερίδα=150
+meat|Κιμάς μοσχαρίσιος 20%|ground beef 80|u:beef, ground, 80% lean meat / 20% fat, raw|1 μερίδα=150
+meat|Μπιφτέκι μοσχαρίσιο (ψημένο)|beef patty burger biftekI|u:beef, ground, 85% lean meat / 15% fat, patty, cooked, broiled|1 τεμ.=100
+meat|Μοσχάρι ψαρονέφρι (ωμό)|beef tenderloin|u:Beef, loin, tenderloin roast, boneless, separable lean only, trimmed to 0" fat, select, raw|1 μερίδα=150
+meat|Μοσχάρι σπάλα για κοκκινιστό (ωμό)|beef chuck stew|u:Beef, chuck, clod roast, separable lean only, trimmed to 1/4" fat, all grades, raw|1 μερίδα=150
+meat|Μοσχαρίσια μπριζόλα rib eye (ωμή)|ribeye steak|u:beef, rib eye steak, boneless, lip off, separable lean and fat, trimmed to 0" fat, all grades, raw|1 μπριζόλα=250
+meat|Μοσχάρι κοκκινιστό (μαγειρεμένο κρέας)|braised beef|u:Beef, chuck, clod roast, separable lean only, trimmed to 1/4" fat, all grades, cooked, roasted|1 μερίδα=150
+meat|Χοιρινή μπριζόλα (ωμή)|pork chop xoirini brizola|u:pork, fresh, loin, center loin (chops), bone-in, separable lean and fat, raw|1 μπριζόλα (καθαρή)=180
+meat|Χοιρινή μπριζόλα ψητή|grilled pork chop|u:pork, fresh, loin, center loin (chops), bone-in, separable lean and fat, cooked, broiled|1 μπριζόλα (καθαρή)=140
+meat|Χοιρινό φιλέτο (ωμό)|pork tenderloin|u:pork, fresh, loin, tenderloin, separable lean only, raw|1 μερίδα=150
+meat|Χοιρινή σπάλα (ωμή)|pork shoulder|u:pork, fresh, shoulder, whole, separable lean and fat, raw|1 μερίδα=150
+meat|Χοιρινή πανσέτα (ωμή)|pork belly panseta|u:pork, fresh, belly, raw|1 φέτα=120
+meat|Κιμάς χοιρινός|ground pork|u:pork, fresh, ground, raw|1 μερίδα=150
+meat|Σουβλάκι χοιρινό (καλαμάκι)|pork souvlaki skewer kalamaki|m:245,27,0,15,0|1 καλαμάκι=55
+meat|Σουβλάκι κοτόπουλο (καλαμάκι)|chicken souvlaki skewer|m:170,28,1,6,0|1 καλαμάκι=55
+meat|Γύρος χοιρινός|pork gyros|m:265,22,2,19,0|1 πίτα (κρέας)=80;1 μερίδα πιάτο=180
+meat|Γύρος κοτόπουλο|chicken gyros|m:200,22,2,12,0|1 πίτα (κρέας)=80;1 μερίδα πιάτο=180
+meat|Αρνί μπούτι (ωμό)|lamb leg arni|u:Lamb, leg, whole (shank and sirloin), separable lean and fat, trimmed to 1/4" fat, choice, raw|1 μερίδα=200
+meat|Αρνί ψητό (μπούτι)|roast lamb|u:Lamb, leg, whole (shank and sirloin), separable lean and fat, trimmed to 1/4" fat, choice, cooked, roasted|1 μερίδα=150
+meat|Αρνίσια παϊδάκια (ψητά)|lamb chops paidakia|u:Lamb, rib, separable lean and fat, trimmed to 1/4" fat, choice, cooked, broiled|1 παϊδάκι (καθαρό)=30
+meat|Κατσίκι (ωμό)|goat katsiki|u:game meat, goat, raw|1 μερίδα=200
+meat|Κατσίκι ψητό|roast goat|u:game meat, goat, cooked, roasted|1 μερίδα=150
+meat|Κουνέλι (ωμό)|rabbit kouneli|u:game meat, rabbit, domesticated, composite of cuts, raw|1 μερίδα=200
+meat|Συκώτι μοσχαρίσιο|beef liver|u:beef, variety meats and by-products, liver, raw|1 μερίδα=120
+meat|Πάπια (χωρίς πέτσα)|duck|u:duck, domesticated, meat only, raw|1 μερίδα=150
+## deli
+deli|Γαλοπούλα καπνιστή (φέτες)|turkey slices galopoula|m:105,18,2.5,2.5,0|1 φέτα=15
+deli|Ζαμπόν (φέτες)|ham zampon|m:115,17,2,4,0|1 φέτα=15
+deli|Μπέικον (ωμό)|bacon|u:pork, cured, bacon, unprepared|1 φέτα=15
+deli|Μπέικον τηγανητό|fried bacon|u:pork, cured, bacon, cooked, pan-fried|1 φέτα=8
+deli|Σαλάμι αέρος|salami|u:salami, dry or hard, pork|1 φέτα=8
+deli|Μορταδέλα / παριζάκι|mortadella|u:mortadella, beef, pork|1 φέτα=15
+deli|Λουκάνικο χωριάτικο|greek sausage loukaniko|m:310,15,2,27,0|1 τεμ.=80
+deli|Λουκάνικο Φρανκφούρτης|frankfurter hot dog|u:Frankfurter, meat|1 τεμ.=45
+deli|Παστουρμάς|pastirma pastourmas|m:250,30,3,13,0|1 φέτα=10
+deli|Λούντζα|lountza cured pork loin|m:200,27,1,10,0|1 φέτα=10
+deli|Προσούτο|prosciutto|m:250,26,0.3,16,0|1 φέτα=10
+deli|Πεπερόνι|pepperoni|u:pepperoni, beef and pork, sliced|1 φέτα=2
+## fish
+fish|Σολομός (ωμός)|salmon solomos|u:fish, salmon, atlantic, farmed, raw|1 φιλέτο=150
+fish|Σολομός ψητός|cooked salmon|u:fish, salmon, atlantic, farmed, cooked, dry heat|1 φιλέτο=130
+fish|Σολομός καπνιστός|smoked salmon|m:185,22,0,11,0|1 φέτα=15
+fish|Τόνος κονσέρβα σε νερό (στραγγισμένος)|tuna canned water tonos|u:fish, tuna, light, canned in water, drained solids|1 κονσέρβα (στραγγ.)=120
+fish|Τόνος κονσέρβα σε λάδι (στραγγισμένος)|tuna canned oil|u:fish, tuna, light, canned in oil, drained solids|1 κονσέρβα (στραγγ.)=120
+fish|Τόνος φρέσκος|fresh tuna|u:fish, tuna, fresh, yellowfin, raw|1 φέτα=150
+fish|Τσιπούρα|sea bream tsipoura|m:140,20,0,6.5,0|1 μέτρια (ψαχνό)=200
+fish|Λαβράκι|sea bass lavraki|m:130,19.5,0,5.8,0|1 μέτριο (ψαχνό)=200
+fish|Γαύρος|anchovy gavros|u:fish, anchovy, european, raw|1 μερίδα=150
+fish|Σαρδέλα (φρέσκια)|sardine sardela|m:150,20,0,7.5,0|1 μερίδα=150
+fish|Σαρδέλες κονσέρβα σε λάδι|canned sardines|u:fish, sardine, atlantic, canned in oil, drained solids with bone|1 κονσέρβα=90
+fish|Σκουμπρί|mackerel skoumbri|u:fish, mackerel, atlantic, raw|1 μερίδα=150
+fish|Κολιός / σαφρίδι|chub mackerel horse mackerel|u:fish, mackerel, pacific and jack, mixed species, raw|1 μερίδα=150
+fish|Μπακαλιάρος (φρέσκος)|cod bakaliaros|u:fish, cod, atlantic, raw|1 φιλέτο=150
+fish|Μερλούτσα / μπακαλιαράκι|hake|m:86,18,0,1.3,0|1 φιλέτο=150
+fish|Φιλέτο πέρκας|perch fillet|u:fish, perch, mixed species, raw|1 φιλέτο=150
+fish|Πανγκάσιους|pangasius|m:80,15,0,2.5,0|1 φιλέτο=150
+fish|Γλώσσα|sole|u:fish, flatfish (flounder and sole species), raw|1 φιλέτο=120
+fish|Ξιφίας|swordfish|u:fish, swordfish, raw|1 φέτα=180
+fish|Πέστροφα|trout|u:fish, trout, rainbow, farmed, raw|1 τεμ. (ψαχνό)=150
+fish|Μπαρμπούνι|red mullet barbouni|u:fish, mullet, striped, raw|1 μερίδα=150
+fish|Φαγκρί / συναγρίδα|snapper fagri|u:fish, snapper, mixed species, raw|1 μερίδα=200
+fish|Σφυρίδα / ροφός|grouper|u:fish, grouper, mixed species, raw|1 μερίδα=200
+fish|Τιλάπια|tilapia|u:fish, tilapia, raw|1 φιλέτο=150
+fish|Ρέγγα καπνιστή|smoked herring|u:fish, herring, atlantic, kippered|1 φιλέτο=40
+fish|Χταπόδι (ωμό)|octopus xtapodi|u:mollusks, octopus, common, raw|1 μερίδα=200
+fish|Χταπόδι βραστό|cooked octopus|u:mollusks, octopus, common, cooked, moist heat|1 μερίδα=120
+fish|Καλαμάρι (ωμό)|squid kalamari|u:mollusks, squid, mixed species, raw|1 μερίδα=200
+fish|Καλαμαράκια τηγανητά|fried calamari|u:mollusks, squid, mixed species, cooked, fried|1 μερίδα=200
+fish|Σουπιά|cuttlefish soupia|u:mollusks, cuttlefish, mixed species, raw|1 μερίδα=200
+fish|Γαρίδες (ωμές)|shrimp garides|u:crustaceans, shrimp, raw|1 μερίδα=150;1 γαρίδα=15
+fish|Γαρίδες βραστές|cooked shrimp|u:crustaceans, shrimp, cooked|1 μερίδα=120
+fish|Μύδια (ψίχα)|mussels mydia|u:mollusks, mussel, blue, raw|1 μερίδα=150
+fish|Μύδια μαγειρεμένα (ψίχα)|cooked mussels|u:mollusks, mussel, blue, cooked, moist heat|1 μερίδα=100
+fish|Αστακός|lobster|u:crustaceans, lobster, northern, raw|1 μερίδα=150
+fish|Στρείδια|oysters|u:mollusks, oyster, eastern, wild, raw|1 τεμ.=15
+## dairy
+dairy|Γάλα πλήρες 3,5%|whole milk gala|u:milk, whole, 3.25% milkfat, with added vitamin d|1 ποτήρι=250;1 φλιτζάνι καφέ=30|ml
+dairy|Γάλα ελαφρύ 1,5%|semi skimmed milk light|m:46,3.4,4.8,1.5,0|1 ποτήρι=250;λίγο στον καφέ=30|ml
+dairy|Γάλα άπαχο 0%|skim milk|u:milk, nonfat, fluid, with added vitamin a and vitamin d (fat free or skim)|1 ποτήρι=250|ml
+dairy|Γάλα εβαπορέ|evaporated milk|u:milk, canned, evaporated, with added vitamin d and without added vitamin a|1 κ.σ.=15|ml
+dairy|Γάλα εβαπορέ light|evaporated milk light|u:milk, canned, evaporated, nonfat, with added vitamin a and vitamin d|1 κ.σ.=15|ml
+dairy|Γάλα σοκολατούχο|chocolate milk|u:Milk, chocolate, lowfat, with added vitamin A and vitamin D|1 ποτήρι=250;1 μπουκαλάκι=330|ml
+dairy|Ρόφημα αμυγδάλου (χωρίς ζάχαρη)|almond milk|u:beverages, almond milk, unsweetened, shelf stable|1 ποτήρι=250|ml
+dairy|Ρόφημα σόγιας|soy milk|u:soymilk, original and vanilla, unfortified|1 ποτήρι=250|ml
+dairy|Ρόφημα βρώμης|oat milk|m:46,1,6.7,1.5,0.8|1 ποτήρι=250|ml
+dairy|Γιαούρτι στραγγιστό 0%|greek yogurt 0 giaourti|u:yogurt, greek, plain, nonfat|1 κεσεδάκι=170;1 κ.σ.=20
+dairy|Γιαούρτι στραγγιστό 2%|greek yogurt 2|u:yogurt, greek, plain, lowfat|1 κεσεδάκι=170;1 κ.σ.=20
+dairy|Γιαούρτι στραγγιστό 5%|greek yogurt 5|m:96,9,3.5,5,0|1 κεσεδάκι=170;1 κ.σ.=20
+dairy|Γιαούρτι στραγγιστό 10%|greek yogurt full fat|m:135,6.5,3.5,10.5,0|1 κεσεδάκι=170;1 κ.σ.=20
+dairy|Γιαούρτι αγελάδος πλήρες|whole milk yogurt|u:yogurt, plain, whole milk|1 κεσεδάκι=200
+dairy|Γιαούρτι πρόβειο|sheep yogurt|m:105,5.5,5,7,0|1 κεσεδάκι=220
+dairy|Γιαούρτι με φρούτα|fruit yogurt|u:yogurt, fruit, low fat, 9 grams protein per 8 ounce|1 κεσεδάκι=150
+dairy|Κεφίρ|kefir|u:kefir, lowfat, plain|1 ποτήρι=250|ml
+dairy|Κρέμα γάλακτος 35%|heavy cream|u:cream, fluid, heavy whipping|1 κ.σ.=15|ml
+dairy|Κρέμα γάλακτος light|light cream|u:cream, fluid, light (coffee cream or table cream)|1 κ.σ.=15|ml
+## cheese
+cheese|Φέτα|feta|u:cheese, feta|1 κομμάτι σαλάτας=60;1 κύβος=15;1 μερίδα=100
+cheese|Κασέρι|kasseri kaseri|m:380,25,1.5,30,0|1 φέτα=20
+cheese|Γραβιέρα|graviera gruyere|m:405,26,0.5,33,0|1 κομμάτι=30;1 φέτα=20
+cheese|Κεφαλοτύρι|kefalotyri|m:395,27,1,31,0|1 κ.σ. τριμμένο=6;1 κομμάτι=30
+cheese|Κεφαλογραβιέρα|kefalograviera|m:405,26,0.5,33,0|1 κομμάτι=30
+cheese|Μανούρι|manouri|m:370,9.5,2.5,36,0|1 φέτα=30
+cheese|Ανθότυρο (φρέσκο)|anthotyro|m:200,11,3.5,16,0|1 κ.σ.=20;1 μερίδα=60
+cheese|Μυζήθρα (φρέσκια)|mizithra myzithra|m:200,13,3,15,0|1 κ.σ.=20;1 μερίδα=60
+cheese|Κατίκι Δομοκού|katiki|m:190,10,3,15,0|1 κ.σ.=20
+cheese|Χαλούμι|halloumi|m:320,22,2,25,0|1 φέτα=30
+cheese|Μοτσαρέλα|mozzarella|u:cheese, mozzarella, whole milk|1 μπάλα=125;1 φέτα=20
+cheese|Μοτσαρέλα light|mozzarella light|u:cheese, mozzarella, part skim milk|1 μπάλα=125
+cheese|Τυρί τοστ / γκούντα|gouda toast cheese|u:cheese, gouda|1 φέτα=20
+cheese|Τυρί light (ημίσκληρο ~14%)|light cheese|m:250,30,1,14,0|1 φέτα=20
+cheese|Ένταμ|edam|u:cheese, edam|1 φέτα=20
+cheese|Τσένταρ|cheddar|u:cheese, cheddar|1 φέτα=20
+cheese|Παρμεζάνα|parmesan parmigiano|u:cheese, parmesan, hard|1 κ.σ. τριμμένη=5
+cheese|Ρικότα|ricotta|u:cheese, ricotta, whole milk|1 κ.σ.=25
+cheese|Κότατζ|cottage cheese|u:cheese, cottage, creamed, large or small curd|1 κεσεδάκι=225;1 κ.σ.=30
+cheese|Κότατζ light|cottage light|u:cheese, cottage, lowfat, 2% milkfat|1 κεσεδάκι=225
+cheese|Τυρί κρέμα|cream cheese philadelphia|u:cheese, cream|1 κ.σ.=15
+cheese|Τυρί κρέμα light|cream cheese light|u:cheese, cream, low fat|1 κ.σ.=15
+cheese|Ροκφόρ / μπλε τυρί|blue cheese roquefort|u:cheese, blue|1 κομμάτι=30
+cheese|Μπρι|brie|u:cheese, brie|1 κομμάτι=30
+cheese|Καμαμπέρ|camembert|u:cheese, camembert|1 κομμάτι=30
+cheese|Κατσικίσιο μαλακό|goat cheese soft|u:cheese, goat, soft type|1 κ.σ.=20
+cheese|Κατσικίσιο σκληρό|goat cheese hard|u:cheese, goat, hard type|1 κομμάτι=30
+## egg
+egg|Αυγό|egg avgo|u:egg, whole, raw, fresh|1 μεσαίο (M)=50;1 μεγάλο (L)=58;1 πολύ μεγάλο (XL)=66
+egg|Αυγό βραστό|boiled egg|u:egg, whole, cooked, hard-boiled|1 μεσαίο=50;1 μεγάλο=58
+egg|Αυγό τηγανητό|fried egg|u:egg, whole, cooked, fried|1 τεμ.=50
+egg|Ομελέτα (σκέτη)|omelette|u:egg, whole, cooked, omelet|2 αυγών=110;3 αυγών=165
+egg|Ασπράδι αυγού|egg white|u:egg, white, raw, fresh|1 ασπράδι=33
+egg|Κρόκος αυγού|egg yolk|u:egg, yolk, raw, fresh|1 κρόκος=17
+## fat
+fat|Ελαιόλαδο|olive oil elaiolado ladi|u:oil, olive, salad or cooking|1 κ.σ.=13.5;1 κ.γ.=4.5;1 φλιτζάνι=215
+fat|Ηλιέλαιο|sunflower oil|u:oil, sunflower, linoleic (less than 60%)|1 κ.σ.=13.5
+fat|Καλαμποκέλαιο / σπορέλαιο|corn oil seed oil|u:oil, corn, peanut, and olive|1 κ.σ.=13.5
+fat|Λάδι καρύδας|coconut oil|u:oil, coconut|1 κ.σ.=13.5
+fat|Βούτυρο|butter voutyro|u:butter, without salt|1 κ.γ.=5;1 κ.σ.=14
+fat|Βούτυρο γκι|ghee|u:butter oil, anhydrous|1 κ.σ.=13
+fat|Μαργαρίνη (60%)|margarine spread|m:540,0.2,0.5,60,0|1 κ.γ.=5;1 κ.σ.=14
+## nuts
+nuts|Αμύγδαλα|almonds amygdala|u:nuts, almonds|10 τεμ.=12;1 χούφτα=30
+nuts|Καρύδια|walnuts karydia|u:Nuts, walnuts, english|1 καρύδι (ψίχα)=5;1 χούφτα=30
+nuts|Φουντούκια|hazelnuts|u:nuts, hazelnuts or filberts|10 τεμ.=14;1 χούφτα=30
+nuts|Φιστίκια Αιγίνης|pistachios fistikia|u:nuts, pistachio nuts, dry roasted, with salt added|1 χούφτα (ψίχα)=30
+nuts|Φιστίκια αράπικα|peanuts|u:peanuts, all types, dry-roasted, with salt|1 χούφτα=30
+nuts|Κάσιους|cashews|u:nuts, cashew nuts, dry roasted, with salt added|1 χούφτα=30
+nuts|Κουκουνάρι|pine nuts|u:nuts, pine nuts, dried|1 κ.σ.=9
+nuts|Κάστανα ψητά|roasted chestnuts kastana|u:nuts, chestnuts, european, roasted|1 τεμ.=8;10 τεμ.=80
+nuts|Σουσάμι|sesame|u:seeds, sesame seeds, whole, dried|1 κ.σ.=9
+nuts|Ταχίνι|tahini|u:seeds, sesame butter, tahini, from roasted and toasted kernels (most common type)|1 κ.σ.=15;1 κ.γ.=5
+nuts|Ηλιόσποροι (ψίχα)|sunflower seeds|u:seeds, sunflower seed kernels, dried|1 κ.σ.=9
+nuts|Κολοκυθόσποροι / πασατέμπος (ψίχα)|pumpkin seeds pasatempos|u:seeds, pumpkin and squash seed kernels, dried|1 κ.σ.=9
+nuts|Λιναρόσπορος|flaxseed linseed|u:seeds, flaxseed|1 κ.σ.=10
+nuts|Σπόροι chia|chia seeds|u:seeds, chia seeds, dried|1 κ.σ.=12
+nuts|Φυστικοβούτυρο|peanut butter|u:peanut butter, smooth style, without salt|1 κ.σ.=16;1 κ.γ.=5
+nuts|Μακαντάμια|macadamia|u:nuts, macadamia nuts, raw|1 χούφτα=30
+nuts|Πεκάν|pecans|u:nuts, pecans|1 χούφτα=30
+nuts|Καρύδια Βραζιλίας|brazil nuts|u:nuts, brazilnuts, dried, unblanched|1 τεμ.=5
+nuts|Καρύδα τριμμένη|desiccated coconut|u:nuts, coconut meat, dried (desiccated), not sweetened|1 κ.σ.=6
+## sweet
+sweet|Ζάχαρη|sugar zachari|u:sugars, granulated|1 κ.γ.=5;1 κ.σ.=12;1 κύβος=4
+sweet|Ζάχαρη καστανή|brown sugar|u:sugars, brown|1 κ.γ.=5
+sweet|Ζάχαρη άχνη|powdered sugar|u:sugars, powdered|1 κ.σ.=8
+sweet|Μέλι|honey meli|u:honey|1 κ.γ.=7;1 κ.σ.=21
+sweet|Πετιμέζι|grape molasses petimezi|m:290,0.5,72,0,0|1 κ.σ.=20
+sweet|Μαρμελάδα|jam marmelada|u:jams and preserves|1 κ.σ.=20;1 κ.γ.=7
+sweet|Γλυκό του κουταλιού|spoon sweet|m:290,0.3,72,0.2,1|1 κουταλάκι=25
+sweet|Χαλβάς ταχινένιος|tahini halva|m:530,12.5,52,31,4|1 κομμάτι=50
+sweet|Χαλβάς σιμιγδαλένιος|semolina halva|m:330,3.5,50,13,1|1 κομμάτι=100
+sweet|Παστέλι|pasteli sesame bar|m:510,13,50,29,6|1 τεμ.=30
+sweet|Λουκούμι|loukoumi turkish delight|m:340,0.2,85,0.5,0|1 τεμ.=15
+sweet|Σοκολάτα γάλακτος|milk chocolate sokolata|u:candies, milk chocolate|1 κομματάκι=5;1 σειρά=20;1 πλάκα=100
+sweet|Σοκολάτα υγείας 70%|dark chocolate 70|u:chocolate, dark, 70-85% cacao solids|1 κομματάκι=10;1 πλάκα=100
+sweet|Σοκολάτα υγείας 50%|dark chocolate 50|u:chocolate, dark, 45- 59% cacao solids|1 κομματάκι=10;1 πλάκα=100
+sweet|Σοκολάτα λευκή|white chocolate|u:candies, white chocolate|1 κομματάκι=5
+sweet|Πραλίνα φουντουκιού|hazelnut spread praline merenta nutella|u:chocolate-flavored hazelnut spread|1 κ.σ.=17;1 κ.γ.=6
+sweet|Κακάο σκόνη (άγλυκο)|cocoa powder|u:cocoa, dry powder, unsweetened|1 κ.σ.=7
+sweet|Ρόφημα σοκολάτας (σκόνη)|hot chocolate powder|u:cocoa mix, powder|1 κ.σ.=10
+sweet|Μπισκότα Πτι-μπερ|petit beurre biscuits|m:440,7.5,74,12,2.5|1 τεμ.=7
+sweet|Μπισκότα digestive|digestive biscuits|m:480,7,63,21,3.5|1 τεμ.=15
+sweet|Μπισκότα γεμιστά σοκολάτας|sandwich cookies oreo|u:cookies, chocolate sandwich, with creme filling, regular|1 τεμ.=11
+sweet|Μπισκότα βρώμης|oatmeal cookies|u:cookies, oatmeal, commercially prepared, regular|1 τεμ.=15
+sweet|Κουλουράκια βουτύρου|butter cookies koulourakia|m:450,6,65,18,2|1 τεμ.=12
+sweet|Κέικ|pound cake keik|u:cake, pound, commercially prepared, butter (includes fresh and frozen)|1 φέτα=60
+sweet|Μπακλαβάς|baklava|m:430,7,50,23,2.5|1 κομμάτι=70
+sweet|Γαλακτομπούρεκο|galaktoboureko|m:230,5,32,9,0.5|1 κομμάτι=150
+sweet|Κουραμπιές|kourabies|m:550,8,55,34,2|1 τεμ.=35
+sweet|Μελομακάρονο|melomakarono|m:430,4.5,58,20,2.5|1 τεμ.=40
+sweet|Λουκουμάδες με μέλι|loukoumades|m:330,4.5,52,12,1.5|1 τεμ.=25;1 μερίδα=200
+sweet|Ρυζόγαλο|rice pudding ryzogalo|u:puddings, rice, ready-to-eat|1 κεσεδάκι=150
+sweet|Κρέμα βανίλια|vanilla pudding|u:puddings, vanilla, ready-to-eat|1 κεσεδάκι=150
+sweet|Παγωτό βανίλια|vanilla ice cream pagoto|u:ice creams, vanilla|1 μπάλα=60
+sweet|Παγωτό σοκολάτα|chocolate ice cream|u:ice creams, chocolate|1 μπάλα=60
+sweet|Ζελέ φρούτων|jelly dessert|u:gelatin desserts, dry mix, prepared with water|1 κεσεδάκι=120
+sweet|Καραμέλες|hard candy|u:candies, hard|1 τεμ.=5
+sweet|Ζελεδάκια|gummies gummy candy|u:candies, gumdrops, starch jelly pieces|10 τεμ.=30
+sweet|Πατατάκια|potato chips patatakia|u:snacks, potato chips, plain, salted|1 χούφτα=25;1 σακουλάκι=45
+sweet|Γαριδάκια|cheese puffs garidakia|u:snacks, corn-based, extruded, puffs or twists, cheese-flavor|1 σακουλάκι=40
+sweet|Ρυζογκοφρέτες|rice cakes|u:snacks, rice cakes, brown rice, plain|1 τεμ.=9
+sweet|Μπάρα δημητριακών|cereal bar granola bar|u:snacks, granola bars, hard, plain|1 μπάρα=25
+sweet|Μπάρα πρωτεΐνης|protein bar|m:370,30,35,13,6|1 μπάρα=55
+sweet|Κρακεράκια pretzel|pretzels|u:snacks, pretzels, hard, plain, salted|1 χούφτα=30
+## drink
+drink|Καφές εσπρέσο (σκέτος)|espresso coffee kafes|u:beverages, coffee, brewed, espresso, restaurant-prepared|1 μονός=30;1 διπλός=60|ml
+drink|Freddo espresso σκέτος|freddo espresso sketos|m:2.5,0.1,0,0.1,0|1 ποτήρι=200|ml
+drink|Freddo espresso μέτριος|freddo espresso metrios|m:15,0.1,3.5,0.1,0|1 ποτήρι=200|ml
+drink|Freddo espresso γλυκός|freddo espresso glykos|m:27,0.1,6.6,0.1,0|1 ποτήρι=200|ml
+drink|Freddo cappuccino σκέτος|freddo cappuccino sketos|m:21,1.5,2,0.7,0|1 ποτήρι=200|ml
+drink|Freddo cappuccino μέτριος|freddo cappuccino metrios|m:34,1.5,5.4,0.7,0|1 ποτήρι=200|ml
+drink|Φραπέ σκέτος (χωρίς γάλα)|frappe|m:1.5,0.1,0.2,0,0|1 ποτήρι=300|ml
+drink|Φραπέ μέτριος με γάλα|frappe metrios gala|m:17,0.6,2.8,0.4,0|1 ποτήρι=300|ml
+drink|Φραπέ γλυκός με γάλα|frappe glykos gala|m:26,0.6,5,0.4,0|1 ποτήρι=300|ml
+drink|Ελληνικός καφές σκέτος|greek coffee|m:3,0.1,0.4,0,0|1 φλιτζανάκι=70|ml
+drink|Ελληνικός καφές μέτριος|greek coffee metrios|m:30,0.1,7.5,0,0|1 φλιτζανάκι=75|ml
+drink|Cappuccino ζεστός (πλήρες γάλα)|cappuccino|m:42,2.2,3.3,2.2,0|1 φλιτζάνι=200|ml
+drink|Καφές φίλτρου σκέτος|filter coffee|u:beverages, coffee, brewed, prepared with tap water|1 κούπα=250|ml
+drink|Τσάι (σκέτο)|tea tsai|u:beverages, tea, black, brewed, prepared with tap water|1 κούπα=250|ml
+drink|Χυμός πορτοκάλι φρέσκος|fresh orange juice|u:orange juice, raw|1 ποτήρι=250|ml
+drink|Χυμός πορτοκάλι (συσκευασμένος)|orange juice|u:orange juice, chilled, includes from concentrate|1 ποτήρι=250|ml
+drink|Χυμός μήλο|apple juice|u:apple juice, canned or bottled, unsweetened, without added ascorbic acid|1 ποτήρι=250|ml
+drink|Αναψυκτικό cola|cola coca|u:beverages, carbonated, cola, regular|1 κουτάκι=330;1 μπουκάλι=500|ml
+drink|Cola zero / light|cola zero diet|m:0.5,0,0.1,0,0|1 κουτάκι=330|ml
+drink|Πορτοκαλάδα (με ανθρακικό)|orangeade fanta|u:beverages, carbonated, orange|1 κουτάκι=330|ml
+drink|Λεμονάδα|lemonade|m:42,0,10.5,0,0|1 κουτάκι=330|ml
+drink|Τόνικ|tonic water|u:beverages, carbonated, tonic water|1 κουτάκι=330|ml
+drink|Ice tea λεμόνι|iced tea|m:28,0,7,0,0|1 κουτάκι=330;1 μπουκάλι=500|ml
+drink|Ενεργειακό ποτό|energy drink red bull|u:beverages, energy drink, red bull|1 κουτάκι=250|ml
+drink|Ισοτονικό ποτό|sports drink isotonic gatorade|u:Beverages, PEPSICO QUAKER, Gatorade, G performance O 2, ready-to-drink.|1 μπουκάλι=500|ml
+drink|Μπύρα|beer bira|u:alcoholic beverage, beer, regular, all|1 κουτάκι=330;1 μπουκάλι=500|ml
+drink|Μπύρα light|light beer|u:alcoholic beverage, beer, light|1 κουτάκι=330|ml
+drink|Κρασί κόκκινο|red wine krasi|u:alcoholic beverage, wine, table, red|1 ποτήρι=150|ml
+drink|Κρασί λευκό|white wine|u:alcoholic beverage, wine, table, white|1 ποτήρι=150|ml
+drink|Κρασί ροζέ|rose wine|u:Alcoholic beverages, wine, rose|1 ποτήρι=150|ml
+drink|Αφρώδες κρασί / σαμπάνια|sparkling wine champagne prosecco|m:80,0.2,1.5,0,0|1 ποτήρι=120|ml
+drink|Ούζο|ouzo|u:alcoholic beverage, distilled, all (gin, rum, vodka, whiskey) 80 proof|1 ποτηράκι=50|ml
+drink|Τσίπουρο / ρακί|tsipouro raki tsikoudia|u:alcoholic beverage, distilled, all (gin, rum, vodka, whiskey) 80 proof|1 σφηνάκι=30;1 ποτηράκι=50|ml
+drink|Βότκα / ουίσκι / τζιν / ρούμι|vodka whisky gin rum|u:alcoholic beverage, distilled, all (gin, rum, vodka, whiskey) 80 proof|1 ποτό=50;1 σφηνάκι=30|ml
+drink|Λικέρ|liqueur|u:alcoholic beverage, liqueur, coffee, 53 proof|1 ποτηράκι=40|ml
+## sauce
+sauce|Κέτσαπ|ketchup|u:catsup|1 κ.σ.=17
+sauce|Μουστάρδα|mustard|u:mustard, prepared, yellow|1 κ.γ.=5;1 κ.σ.=15
+sauce|Μαγιονέζα|mayonnaise|u:salad dressing, mayonnaise, regular|1 κ.σ.=14
+sauce|Μαγιονέζα light|light mayonnaise|u:salad dressing, mayonnaise, light|1 κ.σ.=15
+sauce|Σάλτσα ντομάτας για ζυμαρικά|tomato pasta sauce|u:sauce, pasta, spaghetti/marinara, ready-to-serve|1 μερίδα=125
+sauce|Τζατζίκι|tzatziki|m:130,5,4,10.5,0.5|1 κ.σ.=30;1 μερίδα=100
+sauce|Ταραμοσαλάτα|taramosalata|m:440,3.5,10,43,0.5|1 κ.σ.=25
+sauce|Μελιτζανοσαλάτα|eggplant dip|m:190,2,7,17,3|1 κ.σ.=25
+sauce|Τυροκαυτερή / χτυπητή|spicy feta dip|m:230,9,4,20,0.5|1 κ.σ.=25
+sauce|Χούμους|hummus|u:hummus, commercial|1 κ.σ.=25
+sauce|Ξύδι|vinegar|u:vinegar, red wine|1 κ.σ.=15
+sauce|Βαλσάμικο ξύδι|balsamic vinegar|u:vinegar, balsamic|1 κ.σ.=16
+sauce|Κρέμα βαλσάμικου|balsamic glaze cream|m:230,0.5,55,0,0|1 κ.σ.=16
+sauce|Σάλτσα σόγιας|soy sauce|u:soy sauce made from soy and wheat (shoyu)|1 κ.σ.=16
+sauce|Σάλτσα μπάρμπεκιου|bbq sauce|u:sauce, barbecue|1 κ.σ.=17
+sauce|Πέστο|pesto|u:sauce, pesto, ready-to-serve, refrigerated|1 κ.σ.=16
+sauce|Ντρέσινγκ σαλάτας|salad dressing vinaigrette|u:salad dressing, italian dressing, commercial, regular|1 κ.σ.=15
+sauce|Ζωμός σε κύβο|stock cube bouillon|m:280,8,30,14,0|1 κύβος=10
+## misc
+misc|Πρωτεΐνη ορού γάλακτος (whey)|whey protein powder|m:390,78,7,6,0|1 δόση=30
+misc|Κανέλα|cinnamon|u:spices, cinnamon, ground|1 κ.γ.=2.6
