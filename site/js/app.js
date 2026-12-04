@@ -1,10 +1,12 @@
 // Μερίδα: μετρητής θερμίδων. Εκκίνηση, καρτέλες και η οθόνη «Σήμερα».
 import { $, esc, icon, n0, n1, ymd, addDays, parseYmd, dayTitle, dayLong, WD } from './util.js';
-import { S, settings, MEALS, MEAL_COLORS, day, dayTotals, dayStatus, entryTotals, copyMeal, setWater, save, KCAL_PER_KG } from './store.js';
+import { S, settings, MEALS, MEAL_COLORS, day, dayTotals, dayStatus, dayTargets, dayBurn, entryTotals, copyMeal, setWater, save, KCAL_PER_KG } from './store.js';
 import { loadFoods } from './foods.js';
 import { openSheet, toast, bus, changed, closeAllSheets } from './ui.js';
 import { openAdd, openEntry, defaultMeal, scanFlow } from './sheets.js';
 import { renderProgress, renderFoods, renderSettings } from './views.js';
+import { openWorkout, openSteps, quickHealth, workoutLine } from './activity.js';
+import { openSuggest } from './plan.js';
 
 const view = $('#view');
 export const cur = { tab: 'today', date: ymd(), scroll: {} };
@@ -104,12 +106,15 @@ const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.
 
 function renderToday(el) {
   const s = settings(); const date = cur.date; const t = dayTotals(date);
-  const eaten = Math.round(t.k); const rem = s.kcal - eaten; const over = rem < 0; const overMaint = eaten > s.maint;
+  const g = dayTargets(date); const burn = dayBurn(date);
+  const eaten = Math.round(t.k); const rem = g.kcal - eaten; const over = rem < 0; const overMaint = eaten > g.maint;
   const w = day(date).w || 0;
   const center = !over
-    ? `<div class="lbl">Απομένουν</div><div class="big num">${n0(rem)}</div><div class="small">Έφαγες ${n0(eaten)} από ${n0(s.kcal)}</div>`
-    : `<div class="lbl">${overMaint ? 'Πάνω από τη συντήρηση' : 'Πάνω από τον στόχο'}</div><div class="big over num">+${n0(-rem)}</div><div class="small">${overMaint ? `Συντήρηση ${n0(s.maint)} · έφαγες ${n0(t.k)}` : `Ακόμα κάτω από τη συντήρηση (${n0(s.maint)})`}</div>`;
-  const deficit = s.maint - t.k;
+    ? `<div class="lbl">Απομένουν</div><div class="big num">${n0(rem)}</div><div class="small">Έφαγες ${n0(eaten)} από ${n0(g.kcal)}</div>`
+    : `<div class="lbl">${overMaint ? 'Πάνω από τη συντήρηση' : 'Πάνω από τον στόχο'}</div><div class="big over num">+${n0(-rem)}</div><div class="small">${overMaint ? `Συντήρηση ${n0(g.maint)} · έφαγες ${n0(t.k)}` : `Ακόμα κάτω από τη συντήρηση (${n0(g.maint)})`}</div>`;
+  const deficit = g.maint - t.k;
+  const wGoal = Math.round((s.waterL || 3) / 0.25);
+  const canSuggest = date >= ymd() && rem > 120;
   const installCard = !isStandalone() && !S().ui.hideInstall
     ? `<div class="card notice" style="margin-top:16px"><p>${isIOS() ? 'Για να ανοίγει σαν εφαρμογή σε πλήρη οθόνη: πάτα <b>Κοινοποίηση</b> στο Safari και μετά <b>«Προσθήκη στην οθόνη Αφετηρίας»</b>.' : 'Για να ανοίγει σαν εφαρμογή: από το μενού του browser επίλεξε <b>«Εγκατάσταση εφαρμογής»</b> ή <b>«Προσθήκη στην αρχική οθόνη»</b>.'}</p><button class="icon-btn x" data-hideinstall aria-label="Απόκρυψη">${icon('close')}</button></div>`
     : '';
@@ -121,19 +126,29 @@ function renderToday(el) {
       <button class="icon-btn" data-shift="1" aria-label="Επόμενη μέρα">${icon('next')}</button>
     </div>
     <div class="week">${weekStrip(date)}</div>
-    <div class="plate">${plateSvg(t, s)}<div class="center">${center}</div></div>
+    <div class="plate">${plateSvg(t, g)}<div class="center">${center}</div></div>
     <div class="plate-legend">${MEALS.map((m, i) => `<span><i style="background:${MEAL_COLORS[i]}"></i>${m} ${t.meals[i] ? n0(t.meals[i]) : ''}</span>`).join('')}</div>
+    ${burn.total ? `<button class="burn-pill" data-gomove>${icon('flame')}Κίνηση ${n0(burn.total)} kcal${g.bonus ? ` · στόχος ${n0(s.kcal)} + ${n0(g.bonus)}` : ''}</button>` : ''}
     <div class="macros">
-      ${macro('Πρωτεΐνη', t.p, s.protein, '#ff7d5f')}${macro('Υδατάνθρακες', t.c, s.carbs, '#f3bd45')}${macro('Λιπαρά', t.f, s.fat, '#b9d36a')}
+      ${macro('Πρωτεΐνη', t.p, g.protein, '#ff7d5f')}${macro('Υδατάνθρακες', t.c, g.carbs, '#f3bd45')}${macro('Λιπαρά', t.f, g.fat, '#b9d36a')}
     </div>
   </section>
   <div class="wrap">
     ${installCard}
     <div class="section-title"><h2>Γεύματα</h2><span class="aside num">${t.n ? `${t.n} ${t.n === 1 ? 'καταχώριση' : 'καταχωρίσεις'}` : ''}</span></div>
     ${MEALS.map((_, i) => mealCard(date, i)).join('')}
+    ${canSuggest ? `<button class="btn ghost suggest-btn" data-suggest>${icon('spark')}Πρόταση για τα υπόλοιπα γεύματα</button>` : ''}
+    <div class="section-title" id="move"><h2>Κίνηση</h2><span class="aside num">${burn.total ? `${n0(burn.total)} kcal` : ''}</span></div>
+    <section class="card move">
+      <button class="mrow" data-steps><span class="ic">${icon('shoe')}</span><span class="t"><b>${burn.steps ? `${n0(burn.steps)} βήματα` : 'Βήματα'}</b><small>${burn.steps ? (S().days[date]?.a?.src === 'health' ? 'από Υγεία' : 'χειροκίνητα') : 'πάτα για να τα γράψεις'}</small></span><span class="k num">${burn.steps ? n0(burn.stepsK) : ''}</span></button>
+      ${burn.ex.map((x) => `<button class="mrow" data-wk="${x.id}"><span class="ic">${icon('flame')}</span><span class="t"><b>${workoutLine(x)}</b><small>${x.t === 'other' ? 'από ρολόι' : `${String(x.met).replace('.', ',')} MET`}</small></span><span class="k num">${n0(x.kcal)}</span></button>`).join('')}
+      <div class="move-actions"><button class="chip" data-addwk>${icon('plus')}Άσκηση</button><button class="chip" data-health>${icon('heart')}Βήματα από Υγεία</button></div>
+      ${burn.total ? `<p class="explain" style="margin:10px 2px 0">Συντήρηση σήμερα ${n0(g.maint)} kcal. ${g.bonus ? `Στον στόχο μπήκαν +${n0(g.bonus)} (${Math.round((s.eatBack ?? 0.5) * 100)}%), γιατί οι εκτιμήσεις καύσης συνήθως είναι λίγο αισιόδοξες.` : 'Ο στόχος μένει ίδιος· η κίνηση μεγαλώνει το έλλειμμα.'}</p>` : ''}
+    </section>
     <div class="card water">
-      <div class="wl">Νερό ${w}/${s.waterGoal}<small>${n1(w * 0.25)} λίτρα</small></div>
-      <div class="cups" role="group" aria-label="Ποτήρια νερού">${Array.from({ length: Math.max(s.waterGoal, w) }, (_, i) => `<button class="cup ${i < w ? 'on' : ''}" data-cup="${i}" aria-label="${i + 1} ποτήρια"><svg viewBox="0 0 22 28"><path class="fill" d="M5.2 12h11.6l-1.2 12.2a1.6 1.6 0 0 1-1.6 1.4H8a1.6 1.6 0 0 1-1.6-1.4z"/><path class="glass" d="M3 3h16l-2.4 21.2a1.6 1.6 0 0 1-1.6 1.4H7a1.6 1.6 0 0 1-1.6-1.4z"/></svg></button>`).join('')}</div>
+      <div class="wtop"><div class="wl">Νερό<small><b class="num">${n1(w * 0.25)}</b> / ${n1(s.waterL || 3)} λίτρα</small></div>
+        <div class="wbtns"><button class="step sm" data-wminus aria-label="Ένα ποτήρι λιγότερο">${icon('minus')}</button><button class="chip" data-wadd="1">+250 ml</button><button class="chip" data-wadd="2">+½ λ.</button></div></div>
+      <div class="wbar" role="group" aria-label="Νερό σε ποτήρια των 250 ml">${Array.from({ length: Math.max(wGoal, w) }, (_, i) => `<button class="${i < w ? 'on' : ''}${i >= wGoal ? ' extra' : ''}" data-cup="${i}" aria-label="${n1((i + 1) * 0.25)} λίτρα"><span></span></button>`).join('')}</div>
     </div>
     ${t.n ? `<div class="daysum">
       <div><b class="num">${n0(t.fib)}<small class="muted"> / ${s.fiber} γρ.</small></b><span>Φυτικές ίνες</span></div>
@@ -154,6 +169,14 @@ function renderToday(el) {
       return;
     }
     if (b.dataset.cup) { const i = +b.dataset.cup; setWater(cur.date, i + 1 === w ? i : i + 1); rerender(); return; }
+    if (b.dataset.wadd) { setWater(cur.date, w + +b.dataset.wadd); rerender(); return; }
+    if (b.dataset.wminus !== undefined) { setWater(cur.date, w - 1); rerender(); return; }
+    if (b.dataset.steps !== undefined) { openSteps({ date: cur.date }); return; }
+    if (b.dataset.health !== undefined) { quickHealth(cur.date); return; }
+    if (b.dataset.addwk !== undefined) { openWorkout({ date: cur.date }); return; }
+    if (b.dataset.wk) { const x = dayBurn(cur.date).ex.find((y) => y.id === b.dataset.wk); if (x) openWorkout({ date: cur.date, w: x }); return; }
+    if (b.dataset.gomove !== undefined) { el.querySelector('#move')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+    if (b.dataset.suggest !== undefined) { openSuggest({ date: cur.date }); return; }
     if (b.dataset.hideinstall !== undefined) { S().ui.hideInstall = true; save(); rerender(); }
   };
   // σύρσιμο αριστερά/δεξιά στη ζώνη για αλλαγή ημέρας

@@ -1,9 +1,11 @@
 // Οθόνες: Πρόοδος, Τρόφιμα, Στόχοι (ρυθμίσεις)
 import { esc, icon, n0, n1, num, fmtIn, ymd, addDays, parseYmd, daysBetween, dayShort, dateLong, WD, debounce } from './util.js';
-import { S, settings, autoTargets, DEFICITS, dayTotals, dayStatus, setWeight, weightsSorted, latestWeight, weightTrend, avgIntake, save, KCAL_PER_KG, exportData, importData, resetAll, markBackup } from './store.js';
+import { S, settings, autoTargets, DEFICITS, dayTotals, dayStatus, setWeight, weightsSorted, latestWeight, weightTrend, avgDeficit, save, KCAL_PER_KG, exportData, importData, resetAll, markBackup, togglePantry } from './store.js';
 import { search, getFood, customFoods, counts, categories, genericFoods, isReady, whenReady } from './foods.js';
 import { toast, confirmBox, changed, selectOnFocus } from './ui.js';
 import { openAdd, openFood, openFoodForm, openRecipe, scanFlow, resultRow, defaultMeal } from './sheets.js';
+import { openPantry, openPantryImport, openSuggest, pantryScan } from './plan.js';
+import { openHealthHelp } from './activity.js';
 
 // ---------- Πρόοδος ----------
 let wRange = 90;
@@ -22,9 +24,9 @@ export function renderProgress(el, { go, cur }) {
   const recent = ws.filter((x) => daysBetween(x.d, today) <= 28);
   const slope = recent.length >= 4 && daysBetween(recent[0].d, recent[recent.length - 1].d) >= 10 ? linreg(recent.map((x) => ({ x: daysBetween(recent[0].d, x.d), y: x.w }))) : null;
   const perWeekScale = slope != null ? slope * 7 : null;
-  const ai = avgIntake(7);
+  const ai = avgDeficit(7);
   const planWeek = ((s.maint - s.kcal) * 7) / KCAL_PER_KG;
-  const intakeWeek = ai ? ((s.maint - ai.avg) * 7) / KCAL_PER_KG : null;
+  const intakeWeek = ai ? (ai.def * 7) / KCAL_PER_KG : null;
   const rate = intakeWeek != null && intakeWeek > 0.05 ? intakeWeek : planWeek;
   const eta = left > 0 && rate > 0 ? new Date(Date.now() + (left / rate) * 7 * 86400000) : null;
   const todayW = S().weights[today];
@@ -74,7 +76,7 @@ export function renderProgress(el, { go, cur }) {
     <div class="card">
       <p style="margin:0 0 8px;font-weight:700;font-size:17px">${eta ? `Πρόβλεψη: ${n1(s.goalWeight)} κιλά γύρω στις ${esc(dateLong(eta))}` : left <= 0 ? 'Έφτασες τον στόχο σου. Ώρα για συντήρηση.' : 'Πρόβλεψη'}</p>
       <p class="explain" style="margin:0">${ai
-        ? `Τις τελευταίες ${ai.days} ${ai.days === 1 ? 'μέρα' : 'μέρες'} έτρωγες κατά μέσο όρο <b>${n0(ai.avg)} kcal</b>, δηλαδή ${s.maint - ai.avg >= 0 ? 'έλλειμμα' : 'πλεόνασμα'} ≈ ${n0(Math.abs(s.maint - ai.avg))} kcal τη μέρα από τη συντήρηση (${n0(s.maint)}). Αυτό αντιστοιχεί σε ≈ ${n1(Math.abs(intakeWeek))} κιλά την εβδομάδα.`
+        ? `Τις τελευταίες ${ai.days} ${ai.days === 1 ? 'μέρα' : 'μέρες'} έτρωγες κατά μέσο όρο <b>${n0(ai.intake)} kcal</b>${ai.burn >= 20 ? ` και έκαιγες με την κίνηση ≈ ${n0(ai.burn)} kcal` : ''}, δηλαδή ${ai.def >= 0 ? 'έλλειμμα' : 'πλεόνασμα'} ≈ ${n0(Math.abs(ai.def))} kcal τη μέρα από τη συντήρηση (${n0(s.maint)}${ai.burn >= 20 ? ' + κίνηση' : ''}). Αυτό αντιστοιχεί σε ≈ ${n1(Math.abs(intakeWeek))} κιλά την εβδομάδα.`
         : `Με στόχο ${n0(s.kcal)} kcal το έλλειμμα είναι ${n0(s.maint - s.kcal)} kcal τη μέρα, περίπου ${n1(planWeek)} κιλά την εβδομάδα.`}
         ${' '}Τις πρώτες 1–2 εβδομάδες η ζυγαριά πέφτει πιο γρήγορα από νερό· μετά μετράει η τάση.</p>
     </div>
@@ -173,7 +175,7 @@ export function renderFoods(el) {
     </div>
     <div data-home class="${fState.q ? 'hide' : ''}">
       <div class="tabs" style="margin:0 -16px;padding-left:16px;padding-right:16px">
-        ${[['cat', 'Κατηγορίες'], ['mine', `Δικά μου${c.custom ? ' ' + c.custom : ''}`], ['fav', 'Αγαπημένα']].map(([k, l]) => `<button class="chip ${fState.tab === k ? 'on' : ''}" data-ftab="${k}">${l}</button>`).join('')}
+        ${[['cat', 'Κατηγορίες'], ['home', `Στο σπίτι${S().pantry.length ? ' ' + S().pantry.length : ''}`], ['mine', `Δικά μου${c.custom ? ' ' + c.custom : ''}`], ['fav', 'Αγαπημένα']].map(([k, l]) => `<button class="chip ${fState.tab === k ? 'on' : ''}" data-ftab="${k}">${l}</button>`).join('')}
       </div>
     </div>
     <ul class="results" data-res></ul>
@@ -197,6 +199,14 @@ export function renderFoods(el) {
       } else {
         res.innerHTML = `<li><button class="chip" data-catback style="margin:6px 0">${icon('back')}${esc(categories()[fState.cat])}</button></li>` + genericFoods().filter((f) => f.cat === fState.cat).map((x) => resultRow(x)).join('');
       }
+    } else if (fState.tab === 'home') {
+      const list = S().pantry.map(getFood).filter(Boolean);
+      res.innerHTML = `<li><div class="quick" style="margin-top:8px">
+          <button data-pmanage>${icon('plus')}Πρόσθεσε<br>τρόφιμα</button>
+          <button data-pscan>${icon('scan')}Σάρωση<br>barcode</button>
+          <button data-psuggest>${icon('spark')}Πρόταση<br>γευμάτων</button></div>
+          <p class="explain" style="margin:6px 4px 4px">Ό,τι έχεις στο ψυγείο και στα ντουλάπια. Από αυτά βγαίνουν οι προτάσεις γευμάτων για να κλείσεις τη μέρα στον στόχο. <button class="linkish" data-plist>Πρόσθεσε από λίστα ή φωτογραφίες</button></p></li>`
+        + (list.length ? list.map((x) => resultRow(x, { plus: false }).replace('</li>', `<button class="rm" data-rmhome="${esc(x.id)}" aria-label="Αφαίρεση ${esc(x.n)} από το σπίτι">${icon('close')}</button></li>`)).join('') : '<li class="empty"><b>Δεν έχεις βάλει τίποτα ακόμα</b>Σάρωσε τα προϊόντα που έχεις ή γράψε τα από το «Πρόσθεσε τρόφιμα».</li>');
     } else {
       const list = fState.tab === 'mine' ? customFoods() : S().fav.map(getFood).filter(Boolean);
       res.innerHTML = list.length ? list.map((x) => resultRow(x)).join('') : `<li class="empty"><b>${fState.tab === 'mine' ? 'Κανένα δικό σου τρόφιμο ακόμα' : 'Χωρίς αγαπημένα'}</b>${fState.tab === 'mine' ? 'Όσα σαρώνεις ή φτιάχνεις μπαίνουν εδώ.' : 'Πάτα το αστεράκι σε ένα τρόφιμο.'}</li>`;
@@ -215,7 +225,12 @@ export function renderFoods(el) {
     if (b.dataset.cat) { fState.cat = b.dataset.cat; render(); return; }
     if (b.dataset.catback !== undefined) { fState.cat = null; render(); return; }
     if (b.dataset.open) { const f = getFood(b.dataset.open); if (f) openFood(f, ctx); return; }
-    if (b.dataset.plus) { const f = getFood(b.dataset.plus); if (f) openFood(f, ctx); }
+    if (b.dataset.plus) { const f = getFood(b.dataset.plus); if (f) openFood(f, ctx); return; }
+    if (b.dataset.pmanage !== undefined) { openPantry({ onDone: render }); return; }
+    if (b.dataset.pscan !== undefined) { pantryScan(render); return; }
+    if (b.dataset.plist !== undefined) { openPantryImport({ after: render }); return; }
+    if (b.dataset.psuggest !== undefined) { openSuggest({ date: ymd() }); return; }
+    if (b.dataset.rmhome) { const id = b.dataset.rmhome; togglePantry(id); render(); toast('Βγήκε από το σπίτι', 'Αναίρεση', () => { togglePantry(id); render(); }); }
   };
   render();
 }
@@ -233,7 +248,7 @@ export function renderSettings(el) {
   const c = counts();
   el.innerHTML = `
   <section class="band">
-    <div class="topbar"><h1>Στόχοι</h1><div class="sub">χωρίς γυμναστική</div></div>
+    <div class="topbar"><h1>Στόχοι</h1><div class="sub">βάση, χωρίς άσκηση</div></div>
     <div class="hero-num num" style="margin-top:8px">${n0(s.kcal)}<small>kcal τη μέρα</small></div>
     <div class="kpis">
       <div>Έλλειμμα<b class="num">${n0(def)} kcal</b></div>
@@ -269,8 +284,15 @@ export function renderSettings(el) {
         : `<div class="grid2">${fld('s-p', 'Πρωτεΐνη', s.protein, 'γρ.')}${fld('s-f', 'Λιπαρά', s.fat, 'γρ.')}</div>${fld('s-c', 'Υδατάνθρακες', s.carbs, 'γρ.')}<p class="explain">Σύνολο από μακροθρεπτικά: ${n0(kT)} kcal (στόχος ${n0(s.kcal)}).</p>`}
     </div>
 
+    <div class="section-title"><h2>Κίνηση</h2></div>
+    <div class="card">
+      <div class="field"><span>Πόσο από την κίνηση μπαίνει στον στόχο της μέρας</span><div class="seg">${[[0, '0%'], [0.5, '50%'], [1, '100%']].map(([v, l]) => `<button class="${(s.eatBack ?? 0.5) === v ? 'on' : ''}" data-eat="${v}">${l}</button>`).join('')}</div></div>
+      <p class="explain">Με 50%, αν κάψεις 800 kcal στην προπόνηση, ο στόχος της μέρας ανεβαίνει κατά 400. Οι εκτιμήσεις καύσης (και των ρολογιών) συνήθως είναι λίγο αισιόδοξες, οπότε το 50% κρατά το έλλειμμα ασφαλές. Με 0% ο στόχος μένει σταθερός και όλη η κίνηση γίνεται επιπλέον έλλειμμα.</p>
+      <button class="btn ghost small" data-hhelp style="margin-top:12px;background:var(--bg)">${icon('heart')}Βήματα από την εφαρμογή Υγεία</button>
+    </div>
+
     <div class="section-title"><h2>Ίνες και νερό</h2></div>
-    <div class="card"><div class="grid2">${fld('s-fib', 'Φυτικές ίνες', s.fiber, 'γρ.')}${fld('s-water', 'Νερό', s.waterGoal, 'ποτήρια')}</div></div>
+    <div class="card"><div class="grid2">${fld('s-fib', 'Φυτικές ίνες', s.fiber, 'γρ.')}${fld('s-water', 'Νερό', s.waterL, 'λίτρα')}</div></div>
 
     <div class="section-title"><h2>Τα δεδομένα σου</h2><span class="aside">${st.backupAt ? 'αντίγραφο ' + esc(dayShort(ymd(new Date(st.backupAt)))) : 'χωρίς αντίγραφο'}</span></div>
     <div class="card">
@@ -299,13 +321,15 @@ export function renderSettings(el) {
   };
   bindNum('s-start', 'startWeight', 30, 300); bindNum('s-goal', 'goalWeight', 30, 300); bindNum('s-maint', 'maint', 1000, 5000);
   bindNum('s-kcal', 'kcal', 800, 5000); bindNum('s-p', 'protein', 0, 400); bindNum('s-f', 'fat', 0, 300); bindNum('s-c', 'carbs', 0, 800);
-  bindNum('s-fib', 'fiber', 0, 100); bindNum('s-water', 'waterGoal', 1, 20);
+  bindNum('s-fib', 'fiber', 0, 100); bindNum('s-water', 'waterL', 0.5, 6);
   el.querySelector('#s-auto').onchange = (e) => { s.autoMacros = e.target.checked; apply(); };
 
   el.onclick = async (e) => {
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.def) { if (b.dataset.def === 'custom') { s.customKcal = true; } else { s.customKcal = false; s.deficit = b.dataset.def; } apply(); return; }
     if (b.dataset.ppk) { s.protPerKg = +b.dataset.ppk; apply(); return; }
+    if (b.dataset.eat) { s.eatBack = +b.dataset.eat; apply(); return; }
+    if (b.dataset.hhelp !== undefined) { openHealthHelp(); return; }
     if (b.dataset.export !== undefined) { await doExport(); return; }
     if (b.dataset.reset !== undefined) {
       if (!(await confirmBox({ title: 'Διαγραφή όλων;', text: 'Σβήνονται ημέρες, βάρη, δικά σου τρόφιμα και ρυθμίσεις από αυτό το κινητό. Δεν αναιρείται.', ok: 'Διαγραφή', danger: true }))) return;

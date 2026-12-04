@@ -1,6 +1,6 @@
 // Φύλλα προσθήκης: αναζήτηση, τρόφιμο (ποσότητα), γρήγορη προσθήκη, νέο τρόφιμο, συνταγή, barcode
 import { esc, icon, n0, n1, num, fmtIn, debounce, uid, dayTitle, ymd, $ } from './util.js';
-import { S, MEALS, MEALS_SHORT, addEntry, updateEntry, removeEntry, restoreEntry, isFav, toggleFav, deleteCustom, entryTotals } from './store.js';
+import { S, MEALS, MEALS_SHORT, addEntry, updateEntry, removeEntry, restoreEntry, isFav, toggleFav, deleteCustom, entryTotals, inPantry, togglePantry } from './store.js';
 import { search, getFood, customFoods, units, defaultAmount, whenReady, isReady, searchOnline, rememberOnline, storeCustom, findByCode, lookupBarcodeOnline, SRC, genericFoods, categories } from './foods.js';
 import { openSheet, toast, confirmBox, changed, selectOnFocus } from './ui.js';
 import { openScanner } from './scanner.js';
@@ -192,6 +192,7 @@ export function openFood(food, opts = {}) {
       </tbody></table>
       <div class="row" style="margin-top:14px;flex-wrap:wrap">
         <button class="btn ghost small star ${isFav(food.id) ? 'on' : ''}" data-fav>${icon('star')}<span>${isFav(food.id) ? 'Στα αγαπημένα' : 'Αγαπημένο'}</span></button>
+        <button class="btn ghost small home ${inPantry(food.id) ? 'on' : ''}" data-home>${icon(inPantry(food.id) ? 'check' : 'home')}<span>${inPantry(food.id) ? 'Το έχω σπίτι' : 'Στο σπίτι'}</span></button>
         ${['u', 'off', 'r'].includes(food.src) ? `<button class="btn ghost small" data-edit>${icon('pencil')}Επεξεργασία</button>` : ''}
       </div>
       <p class="src-note">${food.src === 'g' ? (food.from === 'USDA' ? 'Πηγή: USDA FoodData Central' : 'Τιμές κατά προσέγγιση από ελληνικές ετικέτες') : food.src === 'p' || food.src === 'off' ? `Πηγή: Open Food Facts${food.code ? ' · ' + esc(food.code) : ''}. Αν διαφέρει από τη συσκευασία, διόρθωσέ το με «Επεξεργασία» αφού το σαρώσεις.` : ''}</p>`,
@@ -229,6 +230,11 @@ export function openFood(food, opts = {}) {
   b.querySelector('[data-fav]').onclick = (e) => {
     const on = toggleFav(food.id); const t = e.currentTarget;
     t.classList.toggle('on', on); t.querySelector('span').textContent = on ? 'Στα αγαπημένα' : 'Αγαπημένο';
+  };
+  b.querySelector('[data-home]').onclick = (e) => {
+    const on = togglePantry(food.id); const t = e.currentTarget;
+    t.classList.toggle('on', on); t.innerHTML = `${icon(on ? 'check' : 'home')}<span>${on ? 'Το έχω σπίτι' : 'Στο σπίτι'}</span>`;
+    changed();
   };
   const ed = b.querySelector('[data-edit]');
   if (ed) ed.onclick = () => { sh.close(true); food.src === 'r' ? openRecipe({ edit: food }) : openFoodForm({ edit: food }); };
@@ -429,7 +435,7 @@ export function scanFlow(ctx = {}) {
 export async function handleCode(code, ctx = {}) {
   await whenReady();
   const local = findByCode(code);
-  const open = (f) => openFood(f, ctx);
+  const open = (f) => (ctx.pantry ? ctx.pantry(f) : openFood(f, ctx));
   if (local) { open(local); return; }
   const form = (extra) => openFoodForm({ code, ...extra, after: (f) => open(f) });
   if (!navigator.onLine) { form({ note: 'Δεν υπάρχει σύνδεση για να ψάξω το barcode online. Πέρασε τα στοιχεία της ετικέτας μία φορά.' }); return; }
@@ -438,7 +444,7 @@ export async function handleCode(code, ctx = {}) {
     const r = await lookupBarcodeOnline(code);
     if (r && r.complete) {
       const f = rememberOnline(r.food);
-      toast('Βρέθηκε και μπήκε στη βάση σου');
+      if (!ctx.pantry) toast('Βρέθηκε και μπήκε στη βάση σου');
       changed(); open(f);
     } else if (r) {
       form({ n: r.name, b: r.brand, note: 'Το προϊόν βρέθηκε αλλά χωρίς διατροφικά στοιχεία. Πέρασέ τα από την ετικέτα μία φορά και θα το βρίσκει αμέσως.' });
