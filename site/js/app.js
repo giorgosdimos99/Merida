@@ -203,9 +203,15 @@ function boot() {
   });
   if ('serviceWorker' in navigator && location.protocol === 'https:') {
     const had = !!navigator.serviceWorker.controller;
-    navigator.serviceWorker.register('sw.js').catch(() => {});
+    navigator.serviceWorker.register('sw.js').then((reg) => {
+      // στο iPhone η εφαρμογή συνήθως «ξυπνά» αντί να ξανανοίγει: έλεγχος για νέα έκδοση κάθε φορά που εμφανίζεται
+      document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') reg.update().catch(() => {}); });
+    }).catch(() => {});
     navigator.serviceWorker.addEventListener('controllerchange', () => {
-      if (had) toast('Υπάρχει νέα έκδοση', 'Ανανέωση', () => location.reload(), 12000);
+      if (!had) return;
+      // νέα έκδοση: ανανέωση αμέσως αν δεν είναι ανοιχτό κάποιο φύλλο, αλλιώς ειδοποίηση
+      if (!document.querySelector('.sheet-wrap')) location.reload();
+      else toast('Υπάρχει νέα έκδοση', 'Ανανέωση', () => location.reload(), 15000);
     });
   }
 }

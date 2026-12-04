@@ -6,6 +6,7 @@ import { toast, confirmBox, changed, selectOnFocus } from './ui.js';
 import { openAdd, openFood, openFoodForm, openRecipe, scanFlow, resultRow, defaultMeal } from './sheets.js';
 import { openPantry, openPantryImport, openSuggest, pantryScan } from './plan.js';
 import { openHealthHelp } from './activity.js';
+import { VERSION, BUILT } from './version.js';
 
 // ---------- Πρόοδος ----------
 let wRange = 90;
@@ -311,6 +312,7 @@ export function renderSettings(el) {
       <div><span>Δικά σου / από barcode / συνταγές</span><b class="num">${n0(c.custom)}</b></div>
     </div>
     <p class="explain" style="margin:0 4px 24px">Τιμές ανά 100 γρ. ή 100 ml. Πρώτες ύλες από την USDA FoodData Central και ελληνικές ετικέτες. Προϊόντα και barcode από το <a href="https://world.openfoodfacts.org" style="color:inherit">Open Food Facts</a> (ODbL). Ό,τι σαρώνεις και δεν υπάρχει, το περνάς μία φορά και μένει στη βάση σου.</p>
+    <p class="explain num" style="margin:-12px 4px 24px;text-align:center">Έκδοση ${VERSION.startsWith('__') ? 'δοκιμαστική' : esc(VERSION)}${BUILT.startsWith('__') ? '' : ' · ' + esc(BUILT)}</p>
   </div>`;
 
   const apply = () => { autoTargets(s); save(); changed(); };

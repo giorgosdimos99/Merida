@@ -3,7 +3,7 @@ const VERSION = '__VERSION__';
 const CACHE = 'merida-' + VERSION;
 const CORE = [
   './', 'index.html', 'style.css', 'manifest.json',
-  'js/app.js', 'js/util.js', 'js/store.js', 'js/foods.js', 'js/ui.js', 'js/sheets.js', 'js/views.js', 'js/scanner.js', 'js/activity.js', 'js/plan.js',
+  'js/app.js', 'js/util.js', 'js/store.js', 'js/foods.js', 'js/ui.js', 'js/sheets.js', 'js/views.js', 'js/scanner.js', 'js/activity.js', 'js/plan.js', 'js/version.js',
   'data/generic.json', 'data/products.json',
   'vendor/zxing-reader.js', 'vendor/zxing_reader.wasm',
   'icons/icon.svg', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png',

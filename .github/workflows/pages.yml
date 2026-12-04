@@ -23,7 +23,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Νέα έκδοση στον service worker (για να ενημερώνεται το κινητό)
-        run: sed -i "s/__VERSION__/${GITHUB_SHA::8}/" site/sw.js
+        run: |
+          sed -i "s/__VERSION__/${GITHUB_SHA::7}/" site/sw.js site/js/version.js
+          sed -i "s/__BUILT__/$(TZ=Europe/Athens date '+%-d\/%-m %H:%M')/" site/js/version.js
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
