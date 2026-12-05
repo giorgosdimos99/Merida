@@ -13,6 +13,7 @@ const waiters = [];
 function indexFood(f) {
   f.key = canon(`${f.n} ${f.b || ''} ${f.a || ''}`);
   f.nk = canon(f.n);
+  f.ak = f.a ? canon(f.a).split(' ')[0] : ''; // κύριο συνώνυμο (π.χ. gin για το Τζιν)
   byId.set(f.id, f);
   if (f.code) byCode.set(f.code, f);
   return f;
@@ -92,6 +93,7 @@ export function search(q, { limit = 60, only } = {}) {
     if (f.nk === qc) s += 300;
     else if (f.nk.startsWith(qc)) s += 160;
     else if ((' ' + f.nk).includes(' ' + toks[0])) s += 90;
+    if (f.ak && f.ak === qc && s < 300) s += 200;
     if (f.src === 'g') s += 70;
     if (f.src === 'u' || f.src === 'r' || f.src === 'off') s += 110;
     if (fav.has(f.id)) s += 120;

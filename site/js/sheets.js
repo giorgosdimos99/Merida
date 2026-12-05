@@ -195,6 +195,7 @@ export function openFood(food, opts = {}) {
         <button class="btn ghost small home ${inPantry(food.id) ? 'on' : ''}" data-home>${icon(inPantry(food.id) ? 'check' : 'home')}<span>${inPantry(food.id) ? 'Το έχω σπίτι' : 'Στο σπίτι'}</span></button>
         ${['u', 'off', 'r'].includes(food.src) ? `<button class="btn ghost small" data-edit>${icon('pencil')}Επεξεργασία</button>` : ''}
       </div>
+      ${food.cat === 'alc' ? '<p class="src-note">Το γκρι κομμάτι της μπάρας είναι θερμίδες από το ίδιο το αλκοόλ (7 kcal ανά γραμμάριο). Δεν είναι πρωτεΐνη, υδατάνθρακες ή λιπαρά, αλλά μετράνε κανονικά στις θερμίδες της ημέρας.</p>' : ''}
       <p class="src-note">${food.src === 'g' ? (food.from === 'USDA' ? 'Πηγή: USDA FoodData Central' : 'Τιμές κατά προσέγγιση από ελληνικές ετικέτες') : food.src === 'p' || food.src === 'off' ? `Πηγή: Open Food Facts${food.code ? ' · ' + esc(food.code) : ''}. Αν διαφέρει από τη συσκευασία, διόρθωσέ το με «Επεξεργασία» αφού το σαρώσεις.` : ''}</p>`,
     foot: entry
       ? `<div class="row"><button class="btn danger" data-del style="flex:0 0 auto;width:auto">${icon('trash')}</button><button class="btn" data-save>Αποθήκευση</button></div>`
@@ -207,8 +208,9 @@ export function openFood(food, opts = {}) {
   function update() {
     const g = grams(); const k = (v[0] * g) / 100, p = (v[1] * g) / 100, c = (v[2] * g) / 100, fa = (v[3] * g) / 100;
     b.querySelector('[data-k]').textContent = n0(k);
-    const tot = p * 4 + c * 4 + fa * 9 || 1;
-    b.querySelector('[data-mbar]').innerHTML = `<span style="width:${(p * 400) / tot}%;background:var(--prot)"></span><span style="width:${(c * 400) / tot}%;background:var(--carb)"></span><span style="width:${(fa * 900) / tot}%;background:var(--fat)"></span>`;
+    const alc = food.cat === 'alc' ? Math.max(0, k - (p * 4 + c * 4 + fa * 9)) : 0; // θερμίδες από το αλκοόλ
+    const tot = p * 4 + c * 4 + fa * 9 + alc || 1;
+    b.querySelector('[data-mbar]').innerHTML = `<span style="width:${(p * 400) / tot}%;background:var(--prot)"></span><span style="width:${(c * 400) / tot}%;background:var(--carb)"></span><span style="width:${(fa * 900) / tot}%;background:var(--fat)"></span>${alc ? `<span style="width:${(alc * 100) / tot}%;background:var(--muted);opacity:.45" title="Αλκοόλ"></span>` : ''}`;
     b.querySelector('[data-mleg]').innerHTML = [['Πρωτεΐνη', p, 'prot'], ['Υδατάνθρ.', c, 'carb'], ['Λιπαρά', fa, 'fat']].map(([l, x, k2]) => `<div><i style="background:var(--${k2})"></i>${l}<b>${n1(x)} γρ.</b></div>`).join('');
     const btn = f.querySelector('[data-save]');
     btn.disabled = !g;

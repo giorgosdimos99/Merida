@@ -418,16 +418,28 @@ drink|Τόνικ|tonic water|u:beverages, carbonated, tonic water|1 κουτάκ
 drink|Ice tea λεμόνι|iced tea|m:28,0,7,0,0|1 κουτάκι=330;1 μπουκάλι=500|ml
 drink|Ενεργειακό ποτό|energy drink red bull|u:beverages, energy drink, red bull|1 κουτάκι=250|ml
 drink|Ισοτονικό ποτό|sports drink isotonic gatorade|u:Beverages, PEPSICO QUAKER, Gatorade, G performance O 2, ready-to-drink.|1 μπουκάλι=500|ml
-drink|Μπύρα|beer bira|u:alcoholic beverage, beer, regular, all|1 κουτάκι=330;1 μπουκάλι=500|ml
-drink|Μπύρα light|light beer|u:alcoholic beverage, beer, light|1 κουτάκι=330|ml
-drink|Κρασί κόκκινο|red wine krasi|u:alcoholic beverage, wine, table, red|1 ποτήρι=150|ml
-drink|Κρασί λευκό|white wine|u:alcoholic beverage, wine, table, white|1 ποτήρι=150|ml
-drink|Κρασί ροζέ|rose wine|u:Alcoholic beverages, wine, rose|1 ποτήρι=150|ml
-drink|Αφρώδες κρασί / σαμπάνια|sparkling wine champagne prosecco|m:80,0.2,1.5,0,0|1 ποτήρι=120|ml
-drink|Ούζο|ouzo|u:alcoholic beverage, distilled, all (gin, rum, vodka, whiskey) 80 proof|1 ποτηράκι=50|ml
-drink|Τσίπουρο / ρακί|tsipouro raki tsikoudia|u:alcoholic beverage, distilled, all (gin, rum, vodka, whiskey) 80 proof|1 σφηνάκι=30;1 ποτηράκι=50|ml
-drink|Βότκα / ουίσκι / τζιν / ρούμι|vodka whisky gin rum|u:alcoholic beverage, distilled, all (gin, rum, vodka, whiskey) 80 proof|1 ποτό=50;1 σφηνάκι=30|ml
-drink|Λικέρ|liqueur|u:alcoholic beverage, liqueur, coffee, 53 proof|1 ποτηράκι=40|ml
+alc|Ουίσκι|whisky whiskey ouiski ουισκι scotch bourbon ποτο|m:222,0,0,0,0|1 ποτό=50;1 σφηνάκι=30;1 διπλό=100;1 μπουκάλι=700|ml
+alc|Τζιν|gin tzin τζιν ποτο|m:222,0,0,0,0|1 ποτό=50;1 σφηνάκι=30;1 διπλό=100;1 μπουκάλι=700|ml
+alc|Βότκα|vodka votka βοτκα ποτο|m:222,0,0,0,0|1 ποτό=50;1 σφηνάκι=30;1 διπλό=100;1 μπουκάλι=700|ml
+alc|Ρούμι|rum roumi ποτο|m:222,0,0,0,0|1 ποτό=50;1 σφηνάκι=30;1 διπλό=100|ml
+alc|Τεκίλα|tequila tekila σφηνακι|m:222,0,0,0,0|1 σφηνάκι=30;1 ποτό=50|ml
+alc|Μπύρα|beer bira mpyra lager pilsner|u:alcoholic beverage, beer, regular, all|1 μικρή=330;1 μεγάλη=500;1 ποτήρι βαρέλι=400;1 κουτάκι=330|ml
+alc|Μπύρα light|light beer bira|u:alcoholic beverage, beer, light|1 μικρή=330;1 μεγάλη=500|ml
+alc|Μπύρα χωρίς αλκοόλ|alcohol free beer 0.0 bira|m:22,0.3,4.8,0,0|1 μικρή=330;1 μεγάλη=500|ml
+alc|Μπύρα weiss / σκούρα|wheat beer weiss dark stout bira|m:50,0.5,4.2,0,0|1 μικρή=330;1 μεγάλη=500|ml
+alc|Κρασί κόκκινο|red wine krasi|u:alcoholic beverage, wine, table, red|1 ποτήρι=150;1 καραφάκι=250;1 μπουκάλι=750|ml
+alc|Κρασί λευκό|white wine krasi|u:alcoholic beverage, wine, table, white|1 ποτήρι=150;1 καραφάκι=250;1 μπουκάλι=750|ml
+alc|Κρασί ροζέ|rose wine krasi|u:Alcoholic beverages, wine, rose|1 ποτήρι=150;1 καραφάκι=250|ml
+alc|Αφρώδες κρασί / σαμπάνια|sparkling wine champagne prosecco|m:80,0.2,1.5,0,0|1 ποτήρι=120|ml
+alc|Ούζο|ouzo|m:222,0,0,0,0|1 ποτηράκι=50|ml
+alc|Τσίπουρο / ρακί|tsipouro raki tsikoudia|m:222,0,0,0,0|1 σφηνάκι=30;1 ποτηράκι=50|ml
+alc|Ουίσκι με κόλα|whisky cola ουισκι κολα ποτο|m:84,0,7.2,0,0|1 ποτό=200|ml
+alc|Ουίσκι με cola zero|whisky cola zero ουισκι κολα ποτο|m:56,0,0,0,0|1 ποτό=200|ml
+alc|Τζιν τόνικ|gin tonic tzin ποτο|m:81,0,6.6,0,0|1 ποτό=200|ml
+alc|Βότκα λεμόνι|vodka lemon βοτκα λεμοναδα ποτο|m:87,0,7.9,0,0|1 ποτό=200|ml
+alc|Βότκα με χυμό πορτοκάλι|vodka orange juice βοτκα ποτο|m:89,0.5,7.8,0,0|1 ποτό=200|ml
+alc|Ρούμι με κόλα|rum cola cuba libre ποτο|m:84,0,7.2,0,0|1 ποτό=200|ml
+alc|Λικέρ|liqueur liker|u:alcoholic beverage, liqueur, coffee, 53 proof|1 ποτηράκι=40|ml
 ## sauce
 sauce|Κέτσαπ|ketchup|u:catsup|1 κ.σ.=17
 sauce|Μουστάρδα|mustard|u:mustard, prepared, yellow|1 κ.γ.=5;1 κ.σ.=15
