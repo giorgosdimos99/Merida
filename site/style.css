@@ -462,3 +462,38 @@ textarea.input { min-height: 140px; padding: 12px 14px; line-height: 1.4; resize
 .res .rm svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
 .btn.small.home.on { background: var(--lime); color: #18200f; }
 .linkish { display: inline; color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; font-size: inherit; padding: 0; }
+
+/* Νέα έκδοση διαθέσιμη */
+.upd { position: fixed; left: 12px; right: 12px; top: calc(var(--safe-t) + 8px); z-index: 90; max-width: 560px; margin: 0 auto; display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 16px; border-radius: 16px; background: var(--lime); color: #18200f; font-weight: 700; font-size: 15px; box-shadow: var(--shadow); animation: updIn .3s ease-out; }
+.upd span { flex: 1; }
+.upd button { background: #18200f; color: var(--lime); border-radius: 12px; min-height: 40px; padding: 0 14px; font-weight: 700; }
+.upd button:disabled { opacity: .6; }
+@keyframes updIn { from { transform: translateY(-20px); opacity: 0; } }
+
+/* Φωτογραφία φαγητού */
+.quick.q4 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.quick.q4 button { font-size: 12.5px; padding: 6px 2px; }
+.quick button.ai { background: var(--band); color: var(--lime); }
+.ph-top { display: flex; gap: 14px; align-items: flex-start; }
+.ph-img { width: 96px; height: 96px; flex: none; object-fit: cover; border-radius: 16px; background: var(--surface); }
+.ph-img:not([src]) { visibility: hidden; }
+.ph-head { flex: 1; min-width: 0; }
+.ph-dish { font-size: 20px; font-weight: 800; line-height: 1.2; letter-spacing: -.01em; }
+.ph-wait { display: flex; align-items: center; gap: 10px; font-weight: 700; padding-top: 8px; }
+.spin { width: 20px; height: 20px; flex: none; border-radius: 50%; border: 3px solid var(--lime); border-right-color: transparent; animation: spin .8s linear infinite; }
+.badge.ph-conf { display: inline-block; margin-top: 6px; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 8px; background: var(--surface-2); color: var(--muted); }
+.badge.ph-conf.high { background: color-mix(in srgb, var(--ok) 16%, transparent); color: var(--ok); }
+.badge.ph-conf.low { background: color-mix(in srgb, var(--warn) 18%, transparent); color: var(--warn); }
+.ph-tot { margin: 16px 0 4px; padding: 12px 14px; border-radius: 16px; background: var(--surface); display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; font-weight: 600; }
+.ph-tot b { font-size: 28px; font-weight: 800; letter-spacing: -.02em; }
+.ph-tot span { margin-left: auto; color: var(--muted); font-size: 14px; }
+.ph-items { list-style: none; margin: 6px 0 0; padding: 0; }
+.ph-items li { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.ph-items li.off .ph-n, .ph-items li.off .ph-g { opacity: .4; }
+.ph-chk { width: 30px; height: 30px; flex: none; border-radius: 9px; background: var(--band); color: var(--lime); display: grid; place-items: center; }
+.ph-chk svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+li.off .ph-chk { background: var(--surface-2); color: transparent; }
+.ph-n { flex: 1; min-width: 0; font-weight: 700; }
+.ph-n small { display: block; font-weight: 500; color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+.ph-g { width: 98px; flex: none; }
+.ph-g .input { padding-right: 34px; text-align: right; }

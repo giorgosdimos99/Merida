@@ -4,14 +4,15 @@ import { S, MEALS, MEALS_SHORT, addEntry, updateEntry, removeEntry, restoreEntry
 import { search, getFood, customFoods, units, defaultAmount, whenReady, isReady, searchOnline, rememberOnline, storeCustom, findByCode, lookupBarcodeOnline, SRC, genericFoods, categories } from './foods.js';
 import { openSheet, toast, confirmBox, changed, selectOnFocus } from './ui.js';
 import { openScanner } from './scanner.js';
+import { openPhoto } from './ai.js';
 
 export function defaultMeal() {
   const h = new Date().getHours() + new Date().getMinutes() / 60;
   if (h < 11) return 0; if (h < 16) return 1; if (h < 18.5) return 3; if (h < 23) return 2; return 3;
 }
 const gl = (f) => (f.ml ? 'ml' : 'γρ.');
-const mealSeg = (m, attr = 'data-meal') => `<div class="seg" role="radiogroup" aria-label="Γεύμα">${MEALS_SHORT.map((x, i) => `<button type="button" role="radio" aria-checked="${i === m}" class="${i === m ? 'on' : ''}" ${attr}="${i}">${x}</button>`).join('')}</div>`;
-function bindSeg(root, attr, onPick) {
+export const mealSeg = (m, attr = 'data-meal') => `<div class="seg" role="radiogroup" aria-label="Γεύμα">${MEALS_SHORT.map((x, i) => `<button type="button" role="radio" aria-checked="${i === m}" class="${i === m ? 'on' : ''}" ${attr}="${i}">${x}</button>`).join('')}</div>`;
+export function bindSeg(root, attr, onPick) {
   root.querySelectorAll(`[${attr}]`).forEach((b) => (b.onclick = () => {
     root.querySelectorAll(`[${attr}]`).forEach((x) => { x.classList.toggle('on', x === b); x.setAttribute('aria-checked', x === b); });
     onPick(+b.getAttribute(attr));
@@ -43,7 +44,8 @@ export function openAdd(ctx = {}) {
         <button class="scan-btn" data-scan aria-label="Σάρωση barcode">${icon('scan')}</button>
       </div>
       <div data-home>
-        ${pick ? '' : `<div class="quick">
+        ${pick ? '' : `<div class="quick q4">
+          <button data-photo class="ai">${icon('camera')}Φωτογραφία<br>φαγητού</button>
           <button data-quick>${icon('bolt')}Γρήγορη<br>προσθήκη</button>
           <button data-new>${icon('pencil')}Νέο<br>τρόφιμο</button>
           <button data-recipe>${icon('pot')}Νέα<br>συνταγή</button></div>`}
@@ -111,6 +113,7 @@ export function openAdd(ctx = {}) {
     const t = e.target.closest('button'); if (!t) return;
     if (t.dataset.clear !== undefined) { q.value = ''; runSearch(); q.focus(); return; }
     if (t.dataset.scan !== undefined) { scanFlow({ date: c.date, meal: c.meal, mode: c.mode, onPick: c.onPick ? (...a) => { sh.close(true); c.onPick(...a); } : null }); return; }
+    if (t.dataset.photo !== undefined) { sh.close(true); openPhoto({ date: c.date, meal: c.meal }); return; }
     if (t.dataset.quick !== undefined) { openQuickAdd({ date: c.date, meal: c.meal }); return; }
     if (t.dataset.new !== undefined) { openFoodForm({ after: (f) => choose(f) }); return; }
     if (t.dataset.newname !== undefined) { openFoodForm({ n: q.value.trim(), after: (f) => choose(f) }); return; }

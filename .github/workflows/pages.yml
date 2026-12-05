@@ -24,8 +24,12 @@ jobs:
       - uses: actions/checkout@v4
       - name: Νέα έκδοση στον service worker (για να ενημερώνεται το κινητό)
         run: |
-          sed -i "s/__VERSION__/${GITHUB_SHA::7}/" site/sw.js site/js/version.js
-          sed -i "s/__BUILT__/$(TZ=Europe/Athens date '+%-d\/%-m %H:%M')/" site/js/version.js
+          V=${GITHUB_SHA::7}
+          BUILT=$(TZ=Europe/Athens date '+%-d/%-m %H:%M')
+          DATA=$(cat site/data/products.json site/vendor/zxing-reader.js site/vendor/zxing_reader.wasm site/vendor/anthropic.js | sha1sum | cut -c1-8)
+          sed -i "s/__VERSION__/$V/; s/__DATA__/$DATA/" site/sw.js
+          sed -i "s/__VERSION__/$V/; s|__BUILT__|$BUILT|" site/js/version.js
+          printf '{"v":"%s","built":"%s"}\n' "$V" "$BUILT" > site/version.json
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

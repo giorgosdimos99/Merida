@@ -7,6 +7,8 @@ import { openAdd, openFood, openFoodForm, openRecipe, scanFlow, resultRow, defau
 import { openPantry, openPantryImport, openSuggest, pantryScan } from './plan.js';
 import { openHealthHelp } from './activity.js';
 import { VERSION, BUILT } from './version.js';
+import { hasKey, openAiSetup } from './ai.js';
+import { manualCheck } from './update.js';
 
 // ---------- Πρόοδος ----------
 let wRange = 90;
@@ -295,6 +297,12 @@ export function renderSettings(el) {
     <div class="section-title"><h2>Ίνες και νερό</h2></div>
     <div class="card"><div class="grid2">${fld('s-fib', 'Φυτικές ίνες', s.fiber, 'γρ.')}${fld('s-water', 'Νερό', s.waterL, 'λίτρα')}</div></div>
 
+    <div class="section-title"><h2>Φωτογραφία φαγητού</h2><span class="aside">${hasKey() ? 'ενεργή' : 'δεν έχει ρυθμιστεί'}</span></div>
+    <div class="card">
+      <p class="explain" style="margin:0 0 12px">Για φαγητό απ' έξω που δεν ζυγίζεται: βγάζεις φωτογραφία και το AI υπολογίζει γραμμάρια, θερμίδες, πρωτεΐνη, υδατάνθρακες και λιπαρά. Περίπου 3–5 λεπτά του ευρώ ανά φωτογραφία, χωρίς συνδρομή.</p>
+      <button class="btn ghost" data-aikey style="background:var(--bg)">${icon('camera')}${hasKey() ? 'Αλλαγή κλειδιού' : 'Ρύθμιση (μία φορά)'}</button>
+    </div>
+
     <div class="section-title"><h2>Τα δεδομένα σου</h2><span class="aside">${st.backupAt ? 'αντίγραφο ' + esc(dayShort(ymd(new Date(st.backupAt)))) : 'χωρίς αντίγραφο'}</span></div>
     <div class="card">
       <p class="explain" style="margin:0 0 12px">Όλα μένουν μόνο σε αυτό το κινητό. Κράτα αντίγραφο πού και πού (π.χ. στα Αρχεία ή στο email σου).</p>
@@ -312,7 +320,14 @@ export function renderSettings(el) {
       <div><span>Δικά σου / από barcode / συνταγές</span><b class="num">${n0(c.custom)}</b></div>
     </div>
     <p class="explain" style="margin:0 4px 24px">Τιμές ανά 100 γρ. ή 100 ml. Πρώτες ύλες από την USDA FoodData Central και ελληνικές ετικέτες. Προϊόντα και barcode από το <a href="https://world.openfoodfacts.org" style="color:inherit">Open Food Facts</a> (ODbL). Ό,τι σαρώνεις και δεν υπάρχει, το περνάς μία φορά και μένει στη βάση σου.</p>
-    <p class="explain num" style="margin:-12px 4px 24px;text-align:center">Έκδοση ${VERSION.startsWith('__') ? 'δοκιμαστική' : esc(VERSION)}${BUILT.startsWith('__') ? '' : ' · ' + esc(BUILT)}</p>
+
+    <div class="section-title"><h2>Εφαρμογή</h2></div>
+    <div class="card">
+      <div class="stat-list" style="margin:-6px 0 8px"><div><span>Έκδοση</span><b class="num">${VERSION.startsWith('__') ? 'δοκιμαστική' : esc(VERSION)}${BUILT.startsWith('__') ? '' : ' · ' + esc(BUILT)}</b></div></div>
+      <button class="btn ghost" data-upcheck style="background:var(--bg)">${icon('refresh')}Έλεγχος για ενημέρωση</button>
+      <p class="explain" style="margin:10px 0 0">Η εφαρμογή ενημερώνεται μόνη της. Αν δεις στην κορυφή «Υπάρχει νέα έκδοση», πάτα «Ανανέωση». Τα δεδομένα σου δεν επηρεάζονται.</p>
+    </div>
+    <div style="height:24px"></div>
   </div>`;
 
   const apply = () => { autoTargets(s); save(); changed(); };
@@ -332,6 +347,8 @@ export function renderSettings(el) {
     if (b.dataset.ppk) { s.protPerKg = +b.dataset.ppk; apply(); return; }
     if (b.dataset.eat) { s.eatBack = +b.dataset.eat; apply(); return; }
     if (b.dataset.hhelp !== undefined) { openHealthHelp(); return; }
+    if (b.dataset.aikey !== undefined) { openAiSetup(); return; }
+    if (b.dataset.upcheck !== undefined) { b.disabled = true; await manualCheck(); b.disabled = false; return; }
     if (b.dataset.export !== undefined) { await doExport(); return; }
     if (b.dataset.reset !== undefined) {
       if (!(await confirmBox({ title: 'Διαγραφή όλων;', text: 'Σβήνονται ημέρες, βάρη, δικά σου τρόφιμα και ρυθμίσεις από αυτό το κινητό. Δεν αναιρείται.', ok: 'Διαγραφή', danger: true }))) return;

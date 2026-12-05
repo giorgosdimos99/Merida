@@ -7,6 +7,7 @@ import { openAdd, openEntry, defaultMeal, scanFlow } from './sheets.js';
 import { renderProgress, renderFoods, renderSettings } from './views.js';
 import { openWorkout, openSteps, quickHealth, workoutLine } from './activity.js';
 import { openSuggest } from './plan.js';
+import { initUpdates } from './update.js';
 
 const view = $('#view');
 export const cur = { tab: 'today', date: ymd(), scroll: {} };
@@ -79,7 +80,7 @@ function macro(label, val, goal, color) {
 }
 
 function amountText(e) {
-  if (e.quick) return 'Γρήγορη προσθήκη';
+  if (e.quick) return e.photo ? `Από φωτογραφία · ~${n0(e.photo)} ${e.ml ? 'ml' : 'γρ.'}` : 'Γρήγορη προσθήκη';
   const gu = e.ml ? 'ml' : 'γρ.';
   if (e.u) return `${esc(e.u)}${e.q && e.q !== 1 ? ' ×' + n1(e.q) : ''} · ${n0(e.g)} ${gu}`;
   return `${n0(e.g)} ${gu}`;
@@ -201,19 +202,7 @@ function boot() {
     const t = ymd();
     if (t !== lastToday) { if (cur.date === lastToday) cur.date = t; lastToday = t; rerender(); }
   });
-  if ('serviceWorker' in navigator && location.protocol === 'https:') {
-    const had = !!navigator.serviceWorker.controller;
-    navigator.serviceWorker.register('sw.js').then((reg) => {
-      // στο iPhone η εφαρμογή συνήθως «ξυπνά» αντί να ξανανοίγει: έλεγχος για νέα έκδοση κάθε φορά που εμφανίζεται
-      document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') reg.update().catch(() => {}); });
-    }).catch(() => {});
-    navigator.serviceWorker.addEventListener('controllerchange', () => {
-      if (!had) return;
-      // νέα έκδοση: ανανέωση αμέσως αν δεν είναι ανοιχτό κάποιο φύλλο, αλλιώς ειδοποίηση
-      if (!document.querySelector('.sheet-wrap')) location.reload();
-      else toast('Υπάρχει νέα έκδοση', 'Ανανέωση', () => location.reload(), 15000);
-    });
-  }
+  initUpdates();
 }
 window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (RENDER[h] && h !== cur.tab) { closeAllSheets(); go(h); } });
 export { openSheet, scanFlow, defaultMeal };
