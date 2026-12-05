@@ -80,7 +80,7 @@ async function shrink(file, max = 1280) {
 function errorText(err) {
   const A = sdk && sdk.Anthropic;
   if (A) {
-    if (err instanceof A.AuthenticationError) return 'Το κλειδί API δεν είναι σωστό ή έχει ανακληθεί. Βάλε νέο κλειδί από τις Ρυθμίσεις.';
+    if (err instanceof A.AuthenticationError) return 'Το κλειδί API δεν είναι σωστό ή έχει ανακληθεί. Άλλαξέ το από Στόχοι → Φωτογραφία φαγητού → Πώς λειτουργεί.';
     if (err instanceof A.PermissionDeniedError) return 'Το κλειδί δεν έχει πρόσβαση. Έλεγξε τον λογαριασμό σου στο platform.claude.com.';
     if (err instanceof A.RateLimitError) return 'Πολλά αιτήματα μαζί ή τελείωσε το μηνιαίο όριο. Δοκίμασε ξανά σε λίγο.';
     if (err instanceof A.BadRequestError) return `Η υπηρεσία απέρριψε το αίτημα (π.χ. δεν υπάρχει υπόλοιπο στον λογαριασμό). ${err.message || ''}`;
@@ -122,13 +122,104 @@ function pickPhoto(onFile) {
 }
 
 export function openPhoto({ date = ymd(), meal = defaultMeal() } = {}) {
-  if (!hasKey()) { openAiSetup({ after: () => toast('Έτοιμο! Πάτα ξανά «Φωτογραφία» για να βγάλεις το φαγητό.', null, null, 6000) }); return; }
+  if (!hasKey()) { openClaudeFree({ date, meal }); return; }
   pickPhoto((file) => openResult({ file, date, meal }));
+}
+
+// ---------- Δωρεάν: μέσω της εφαρμογής Claude ----------
+// Ο χρήστης στέλνει τη φωτογραφία στο Claude με την οδηγία, αντιγράφει την απάντηση, και εδώ τη διαβάζουμε.
+export const PROMPT = `Μερίδα · θερμίδες από φωτογραφία
+
+Στη φωτογραφία είναι φαγητό που έφαγα (συνήθως απ' έξω ή delivery, δεν ζυγίζεται). Βρες κάθε συστατικό χωριστά (π.χ. πίτα, κρέας, πατάτες, τζατζίκι, σάλτσα, τυρί, ποτό) και εκτίμησε:
+- γραμμάρια (για ποτά ml) από το μέγεθος του πιάτου ή του κουτιού (μια πίτα είναι περίπου 22–24 εκ.), τα μαχαιροπίρουνα και τη συσκευασία·
+- θερμίδες, πρωτεΐνη, υδατάνθρακες και λιπαρά για όλη αυτή την ποσότητα (όχι ανά 100 γρ.), με τυπική ελληνική παρασκευή μαγαζιού, μαζί με το λάδι και τις σάλτσες. Μην τα υποτιμάς.
+Αν γράψω κάτι για το φαγητό (τι είναι, πόσο έφαγα), αυτό μετράει περισσότερο από τη φωτογραφία.
+
+Απάντησε σύντομα στα ελληνικά. Στο τέλος βάλε σε μπλοκ κώδικα μία μόνο γραμμή, ακριβώς σε αυτή τη μορφή, με αριθμούς χωρίς μονάδες και confidence ένα από low, medium, high:
+MERIDA {"dish":"όνομα φαγητού","confidence":"medium","note":"η βασική υπόθεση σε μία πρόταση","items":[{"name":"συστατικό","grams":0,"ml":false,"kcal":0,"protein":0,"carbs":0,"fat":0}]}`;
+
+function normalize(d) {
+  const nn = (x) => { const v = typeof x === 'number' ? x : num(String(x ?? '')); return Number.isFinite(v) && v >= 0 ? v : 0; };
+  const items = (Array.isArray(d.items) ? d.items : []).map((x) => ({
+    name: String((x && x.name) || 'Φαγητό').slice(0, 80), grams: nn(x && x.grams), ml: !!(x && x.ml),
+    kcal: nn(x && x.kcal), protein: nn(x && x.protein), carbs: nn(x && x.carbs), fat: nn(x && x.fat),
+  }));
+  return {
+    is_food: d.is_food !== false && items.length > 0, dish: String(d.dish || 'Φαγητό').slice(0, 80),
+    confidence: ['low', 'medium', 'high'].includes(d.confidence) ? d.confidence : 'medium', note: String(d.note || '').slice(0, 240), items,
+  };
+}
+
+// Βρίσκει τη γραμμή MERIDA {...} μέσα στην απάντηση του Claude (ή όποιο JSON με items υπάρχει)
+export function parseClaude(text) {
+  const t = String(text || '').replace(/[“”]/g, '"');
+  const i = t.search(/MERIDA/i);
+  const s = i >= 0 ? t.slice(i) : t;
+  const a = s.indexOf('{');
+  if (a < 0) return null;
+  let depth = 0, str = false, bs = false;
+  for (let j = a; j < s.length; j++) {
+    const ch = s[j];
+    if (str) { if (bs) bs = false; else if (ch === '\\') bs = true; else if (ch === '"') str = false; continue; }
+    if (ch === '"') str = true;
+    else if (ch === '{') depth++;
+    else if (ch === '}' && --depth === 0) {
+      try { const d = JSON.parse(s.slice(a, j + 1)); return d && Array.isArray(d.items) ? normalize(d) : null; } catch { return null; }
+    }
+  }
+  return null;
+}
+
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch { /* παλιός τρόπος */ }
+  const ta = document.createElement('textarea');
+  ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+  document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+  let ok = false; try { ok = document.execCommand('copy'); } catch { /* */ }
+  ta.remove(); return ok;
+}
+
+export function openClaudeFree({ date = ymd(), meal = defaultMeal() } = {}) {
+  const sh = openSheet({
+    title: 'Φωτογραφία φαγητού',
+    full: true,
+    body: `
+      <p class="explain" style="margin-top:0"><b>Δωρεάν</b>, με την εφαρμογή <b>Claude</b> που ήδη έχεις. Το Claude βλέπει τη φωτογραφία και υπολογίζει, και η Μερίδα περνά το αποτέλεσμα με ένα πάτημα.</p>
+      <ol class="howto">
+        <li>Πάτα <b>Αντιγραφή οδηγίας</b>.<br><button class="btn ghost small" data-copyp style="margin-top:8px;background:var(--surface)">${icon('copy')}Αντιγραφή οδηγίας</button></li>
+        <li>Άνοιξε την εφαρμογή <b>Claude</b> και ξεκίνα νέα συζήτηση. Πάτα το <b>+</b> δίπλα στο πεδίο μηνύματος και διάλεξε <b>Κάμερα</b> (ή <b>Φωτογραφίες</b>) για να βάλεις τη φωτογραφία του φαγητού.</li>
+        <li>Πάτα μέσα στο πεδίο μηνύματος → <b>Επικόλληση</b> και στείλε. Αν θες, γράψε από κάτω και τι είναι, π.χ. «χοιρινό σουβλάκι, έφαγα τις μισές πατάτες».</li>
+        <li>Όταν απαντήσει, πάτα παρατεταμένα την απάντηση → <b>Αντιγραφή</b> (ή το εικονίδιο αντιγραφής κάτω από την απάντηση).</li>
+        <li>Γύρνα στη Μερίδα και πάτα το κουμπί από κάτω.</li>
+      </ol>
+      <button class="btn" data-pastec>${icon('paste')}Επικόλληση απάντησης</button>
+      <div data-manual hidden style="margin-top:12px">
+        <label class="field"><span>Επικόλλησε εδώ όλη την απάντηση του Claude</span><textarea class="input" rows="4" data-mtext placeholder="…MERIDA {&quot;dish&quot;: …}"></textarea></label>
+        <button class="btn ghost" data-mgo style="background:var(--surface)">Συνέχεια</button>
+      </div>
+      <p class="explain">Θες διόρθωση; Γράψ' τη στο Claude (π.χ. «ήταν μεγάλη μερίδα») και ξανακάνε αντιγραφή και επικόλληση.</p>
+      <button class="linkish" data-apikey style="margin-top:4px">${hasKey() ? 'Κλειδί API: αλλαγή ή αφαίρεση' : 'Έχω κλειδί API (επί πληρωμή): φωτογραφία κατευθείαν από εδώ'}</button>`,
+  });
+  const B = sh.body;
+  const go = (text) => {
+    const r = parseClaude(text);
+    if (!r) { B.querySelector('[data-manual]').hidden = false; toast('Δεν βρήκα τη γραμμή MERIDA. Αντέγραψε όλη την απάντηση του Claude και ξαναδοκίμασε.', null, null, 6000); return; }
+    sh.close(true);
+    openResult({ data: r, date, meal });
+  };
+  B.querySelector('[data-copyp]').onclick = async () => {
+    toast((await copyText(PROMPT)) ? 'Η οδηγία αντιγράφηκε. Τώρα άνοιξε το Claude.' : 'Δεν έγινε αντιγραφή. Δοκίμασε ξανά.', null, null, 5000);
+  };
+  B.querySelector('[data-pastec]').onclick = async () => {
+    try { go(await navigator.clipboard.readText()); } catch { B.querySelector('[data-manual]').hidden = false; B.querySelector('[data-mtext]').focus(); }
+  };
+  B.querySelector('[data-mgo]').onclick = () => go(B.querySelector('[data-mtext]').value);
+  B.querySelector('[data-apikey]').onclick = () => { sh.close(true); openAiSetup(); };
 }
 
 const CONF = { low: 'Χαμηλή βεβαιότητα', medium: 'Μέτρια βεβαιότητα', high: 'Υψηλή βεβαιότητα' };
 
-function openResult({ file, date, meal }) {
+function openResult({ file = null, data = null, date, meal }) {
   let img = null, items = [], m = meal, res = null;
   const sh = openSheet({
     title: 'Φωτογραφία φαγητού',
@@ -170,8 +261,8 @@ function openResult({ file, date, meal }) {
       </li>`).join('')}</ul>
       <p class="explain">Είναι εκτίμηση. Αν η μερίδα ήταν μεγαλύτερη ή μικρότερη, άλλαξε τα γραμμάρια· οι θερμίδες αλλάζουν μαζί. Ξετσέκαρε ό,τι δεν έφαγες.</p>
       <div class="field"><span>Γεύμα</span>${mealSeg(m, 'data-pmeal')}</div>` : ''}
-      <label class="field"><span>Διόρθωση ή λεπτομέρεια (προαιρετικά)</span><textarea class="input" rows="2" data-note placeholder="π.χ. χοιρινό σουβλάκι με πίτα, έφαγα τις μισές πατάτες"></textarea></label>
-      <button class="btn ghost" data-again style="background:var(--surface)">${icon('refresh')}Ξανά υπολογισμός με τη σημείωση</button>`;
+      ${file ? `<label class="field"><span>Διόρθωση ή λεπτομέρεια (προαιρετικά)</span><textarea class="input" rows="2" data-note placeholder="π.χ. χοιρινό σουβλάκι με πίτα, έφαγα τις μισές πατάτες"></textarea></label>
+      <button class="btn ghost" data-again style="background:var(--surface)">${icon('refresh')}Ξανά υπολογισμός με τη σημείωση</button>` : '<p class="explain">Για διόρθωση, γράψ\' τη στο Claude και ξανακάνε αντιγραφή και επικόλληση.</p>'}`;
     if (items.length) bindSeg(B, 'data-pmeal', (x) => { m = x; refreshTotals(); });
     B.querySelectorAll('[data-g]').forEach((inp) => {
       selectOnFocus(inp);
@@ -188,7 +279,7 @@ function openResult({ file, date, meal }) {
       img ||= await shrink(file);
       B.querySelector('[data-img]').src = img.preview;
       res = await analyze(img, note);
-      items = res.items.filter((x) => x.grams > 0 && x.kcal >= 0).map((x) => ({ n: x.name, g: x.grams, g0: x.grams, ml: x.ml, k: x.kcal, p: x.protein, c: x.carbs, f: x.fat, on: true }));
+      items = toItems(res);
       render();
     } catch (err) {
       B.querySelector('[data-head]').innerHTML = `<div class="ph-dish">Δεν ολοκληρώθηκε</div><p class="explain" style="margin:6px 0 0">${esc(errorText(err))}</p>`;
@@ -214,8 +305,14 @@ function openResult({ file, date, meal }) {
     sh.close(true); changed();
     toast(`${MEALS[m]}: ${res.dish || 'Φαγητό'} · ${n0(t.k)} kcal`, 'Αναίρεση', () => { added.forEach((en) => removeEntry(date, en.id)); changed(); }, 6000);
   };
-  run('');
+  if (file) run('');
+  else { B.querySelector('[data-img]').remove(); res = data; items = toItems(res); render(); }
 }
+
+const toItems = (r) => r.items.filter((x) => x.kcal > 0 || x.grams > 0).map((x) => {
+  const g = x.grams > 0 ? x.grams : 100;
+  return { n: x.name, g, g0: g, ml: x.ml, k: x.kcal, p: x.protein, c: x.carbs, f: x.fat, on: true };
+});
 
 // ---------- Ρύθμιση κλειδιού (μία φορά) ----------
 export function openAiSetup({ after } = {}) {

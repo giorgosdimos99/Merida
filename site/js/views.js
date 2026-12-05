@@ -7,7 +7,7 @@ import { openAdd, openFood, openFoodForm, openRecipe, scanFlow, resultRow, defau
 import { openPantry, openPantryImport, openSuggest, pantryScan } from './plan.js';
 import { openHealthHelp } from './activity.js';
 import { VERSION, BUILT } from './version.js';
-import { hasKey, openAiSetup } from './ai.js';
+import { openClaudeFree } from './ai.js';
 import { manualCheck } from './update.js';
 
 // ---------- Πρόοδος ----------
@@ -297,10 +297,10 @@ export function renderSettings(el) {
     <div class="section-title"><h2>Ίνες και νερό</h2></div>
     <div class="card"><div class="grid2">${fld('s-fib', 'Φυτικές ίνες', s.fiber, 'γρ.')}${fld('s-water', 'Νερό', s.waterL, 'λίτρα')}</div></div>
 
-    <div class="section-title"><h2>Φωτογραφία φαγητού</h2><span class="aside">${hasKey() ? 'ενεργή' : 'δεν έχει ρυθμιστεί'}</span></div>
+    <div class="section-title"><h2>Φωτογραφία φαγητού</h2><span class="aside">δωρεάν</span></div>
     <div class="card">
-      <p class="explain" style="margin:0 0 12px">Για φαγητό απ' έξω που δεν ζυγίζεται: βγάζεις φωτογραφία και το AI υπολογίζει γραμμάρια, θερμίδες, πρωτεΐνη, υδατάνθρακες και λιπαρά. Περίπου 3–5 λεπτά του ευρώ ανά φωτογραφία, χωρίς συνδρομή.</p>
-      <button class="btn ghost" data-aikey style="background:var(--bg)">${icon('camera')}${hasKey() ? 'Αλλαγή κλειδιού' : 'Ρύθμιση (μία φορά)'}</button>
+      <p class="explain" style="margin:0 0 12px">Για φαγητό απ' έξω που δεν ζυγίζεται: στέλνεις τη φωτογραφία στην εφαρμογή Claude και επικολλάς εδώ την απάντηση. Μπαίνουν γραμμάρια, θερμίδες, πρωτεΐνη, υδατάνθρακες και λιπαρά. Το βρίσκεις στο <b>+</b> → <b>Φωτογραφία φαγητού</b>.</p>
+      <button class="btn ghost" data-aikey style="background:var(--bg)">${icon('camera')}Πώς λειτουργεί</button>
     </div>
 
     <div class="section-title"><h2>Τα δεδομένα σου</h2><span class="aside">${st.backupAt ? 'αντίγραφο ' + esc(dayShort(ymd(new Date(st.backupAt)))) : 'χωρίς αντίγραφο'}</span></div>
@@ -347,7 +347,7 @@ export function renderSettings(el) {
     if (b.dataset.ppk) { s.protPerKg = +b.dataset.ppk; apply(); return; }
     if (b.dataset.eat) { s.eatBack = +b.dataset.eat; apply(); return; }
     if (b.dataset.hhelp !== undefined) { openHealthHelp(); return; }
-    if (b.dataset.aikey !== undefined) { openAiSetup(); return; }
+    if (b.dataset.aikey !== undefined) { openClaudeFree(); return; }
     if (b.dataset.upcheck !== undefined) { b.disabled = true; await manualCheck(); b.disabled = false; return; }
     if (b.dataset.export !== undefined) { await doExport(); return; }
     if (b.dataset.reset !== undefined) {
